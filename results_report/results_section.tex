@@ -55,8 +55,16 @@ Figure~\ref{fig:cloth} shows RGB and depth detecting different objects.
 On the white poster, D finds the crumpled white
 tissue in 15 of 15 seed/frame observations and RGB in none; D never
 finds the flat pink cloth, which RGB finds in 10. RGB-D keeps part of
-both (8 and 10). All three ESANet versions miss the flat white towel on the white
-poster.
+both (8 and 10). All three ESANet versions miss the flat white towel on the white poster.
+
+Per item, RGB-D helps most on raised or pale objects: the carpenter's
+square ($+0.18$ object recall), the eye bolt ($+0.17$), the crumpled
+tissue ($+0.12$), the Rubik's cube ($+0.11$) and the white extension lead
+($+0.08$) (Table~\ref{tab:per-item}). It loses on small dark or thin
+objects that depth barely sees, such as the wire keycap puller
+($-0.38$), the pile of screws ($-0.22$) and the black mains lead
+($-0.06$). RGB-D also has the higher pixel IoU in all seven object sets
+(Table~\ref{tab:object-sets}).
 
 \input{object_set_table.tex}
 
@@ -110,7 +118,8 @@ unchanged, so the fused model needs a depth input but barely uses the
 depth of the objects themselves. Depth helps
 in specific cases: raised objects with the same color as the
 background, such as the crumpled white tissue on the white poster, which
-depth found in all 15 observations and RGB in none. Depth alone misses flat objects and has 0.25--0.47 lower object recall
+depth found in all 15 observations and RGB in none. Fusion loses on
+small dark or thin objects that depth barely sees. Depth alone misses flat objects and has 0.25--0.47 lower object recall
 than RGB.
 
 Automatic SAM~3 labels can replace hand-corrected training labels for

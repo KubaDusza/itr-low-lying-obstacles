@@ -1,103 +1,103 @@
 {
-  "method": "Paired recording bootstrap for the report's GTE-Floor contrasts.\n\nResamples the 64 recordings with replacement (10,000 draws). In each draw every arm pools its\npixel/object counts over the drawn recordings and its three seeds, so the interval reflects\nscene sampling with training variation averaged; seed SD is reported separately.",
+  "method": "Paired recording bootstrap for the report's GTE-Floor contrasts.\n\nResamples the 64 recordings with replacement (10,000 draws). In each draw every arm pools its\npixel/object counts over the drawn recordings separately for each seed, then averages\nthe three scores, matching the report tables. Intervals reflect scene sampling;\nseed SD is reported separately.",
   "draws": 10000,
   "recordings": 64,
   "arms": {
     "rgb_ref": {
-      "pixel_iou": 0.4839535523959965,
+      "pixel_iou": 0.48582027950443446,
       "object_recall": 0.628498727735369,
       "false_regions_per_frame": 3.654166666666667
     },
     "d_ref": {
-      "pixel_iou": 0.14044716007860875,
-      "object_recall": 0.3826972010178117,
+      "pixel_iou": 0.141192841741565,
+      "object_recall": 0.38269720101781174,
       "false_regions_per_frame": 8.236458333333333
     },
     "rgbd_ref": {
-      "pixel_iou": 0.5532443379272487,
+      "pixel_iou": 0.5536220222076322,
       "object_recall": 0.6427480916030535,
-      "false_regions_per_frame": 2.8447916666666666
+      "false_regions_per_frame": 2.844791666666667
     },
     "rgb_sam": {
-      "pixel_iou": 0.4675834197218084,
+      "pixel_iou": 0.46896159030754436,
       "object_recall": 0.7814249363867685,
       "false_regions_per_frame": 6.425
     },
     "d_sam": {
-      "pixel_iou": 0.12433543170396723,
-      "object_recall": 0.36335877862595417,
+      "pixel_iou": 0.12633826761306446,
+      "object_recall": 0.3633587786259542,
       "false_regions_per_frame": 8.821875
     },
     "rgbd_sam": {
-      "pixel_iou": 0.49618304811958586,
-      "object_recall": 0.7531806615776081,
+      "pixel_iou": 0.49784216415772803,
+      "object_recall": 0.7531806615776082,
       "false_regions_per_frame": 6.03125
     },
     "unet_ref": {
-      "pixel_iou": 0.4859490485805771,
+      "pixel_iou": 0.4869123975597914,
       "object_recall": 0.46361323155216283,
       "false_regions_per_frame": 2.3989583333333333
     },
     "unet_sam": {
-      "pixel_iou": 0.5569545411214283,
+      "pixel_iou": 0.5589199999683115,
       "object_recall": 0.4717557251908397,
       "false_regions_per_frame": 3.4739583333333335
     },
     "seg_ref": {
-      "pixel_iou": 0.4500009638812733,
-      "object_recall": 0.5997455470737914,
+      "pixel_iou": 0.4504581587572057,
+      "object_recall": 0.5997455470737912,
       "false_regions_per_frame": 0.9614583333333333
     },
     "seg_sam": {
-      "pixel_iou": 0.5770764053501511,
+      "pixel_iou": 0.5776258455208416,
       "object_recall": 0.6615776081424937,
       "false_regions_per_frame": 2.1864583333333334
     },
     "boxes_ref": {
       "pixel_iou": NaN,
-      "object_recall": 0.6750636132315522,
+      "object_recall": 0.6750636132315523,
       "false_regions_per_frame": 1.2927083333333333
     },
     "boxes_sam": {
       "pixel_iou": NaN,
-      "object_recall": 0.7198473282442748,
+      "object_recall": 0.7198473282442747,
       "false_regions_per_frame": 1.5052083333333333
     }
   },
   "contrasts": {
     "rgbd_ref - rgb_ref": {
       "pixel_iou": {
-        "delta": 0.06929078553125217,
+        "delta": 0.06780174270319778,
         "ci95": [
-          0.031234870664483196,
-          0.10544393844909958
+          0.02994966662725173,
+          0.10397739049042104
         ]
       },
       "object_recall": {
         "delta": 0.014249363867684495,
         "ci95": [
-          -0.019192017450772217,
-          0.050063049662047575
+          -0.019192017450772324,
+          0.05006304966204758
         ]
       },
       "false_regions_per_frame": {
-        "delta": -0.8093750000000002,
+        "delta": -0.8093749999999997,
         "ci95": [
           -1.0125000000000002,
-          -0.6041406250000002
+          -0.6041406249999998
         ]
       }
     },
     "d_ref - rgb_ref": {
       "pixel_iou": {
-        "delta": -0.3435063923173878,
+        "delta": -0.34462743776286947,
         "ci95": [
-          -0.4185527801339359,
-          -0.27188963944874106
+          -0.4177045437871333,
+          -0.2748213203387412
         ]
       },
       "object_recall": {
-        "delta": -0.24580152671755728,
+        "delta": -0.24580152671755723,
         "ci95": [
           -0.32256744487678335,
           -0.1689921060851293
@@ -106,17 +106,17 @@
       "false_regions_per_frame": {
         "delta": 4.582291666666666,
         "ci95": [
-          4.135390624999999,
+          4.1353906249999985,
           5.03125
         ]
       }
     },
     "rgb_sam - rgb_ref": {
       "pixel_iou": {
-        "delta": -0.01637013267418813,
+        "delta": -0.016858689196890098,
         "ci95": [
-          -0.09740971110629253,
-          0.045657320574671645
+          -0.09293241347214135,
+          0.042029909617551924
         ]
       },
       "object_recall": {
@@ -129,116 +129,116 @@
       "false_regions_per_frame": {
         "delta": 2.770833333333333,
         "ci95": [
-          2.276015625,
-          3.2760677083333327
+          2.2760156249999994,
+          3.276067708333334
         ]
       }
     },
     "rgbd_sam - rgbd_ref": {
       "pixel_iou": {
-        "delta": -0.05706128980766284,
+        "delta": -0.05577985804990421,
         "ci95": [
-          -0.12952331472874842,
-          -0.0012525152700473211
+          -0.12695491602383285,
+          0.0001918891646114183
         ]
       },
       "object_recall": {
-        "delta": 0.11043256997455464,
+        "delta": 0.11043256997455475,
         "ci95": [
-          0.056921957671957714,
-          0.1648775272968821
+          0.0569219576719576,
+          0.1648775272968822
         ]
       },
       "false_regions_per_frame": {
-        "delta": 3.1864583333333334,
+        "delta": 3.186458333333333,
         "ci95": [
-          2.9104166666666664,
-          3.469791666666667
+          2.9104166666666673,
+          3.4697916666666666
         ]
       }
     },
     "d_sam - d_ref": {
       "pixel_iou": {
-        "delta": -0.016111728374641518,
+        "delta": -0.014854574128500525,
         "ci95": [
-          -0.026168257051996914,
-          -0.007677647308016277
+          -0.024138178129272752,
+          -0.006905099583092988
         ]
       },
       "object_recall": {
         "delta": -0.019338422391857513,
         "ci95": [
-          -0.04163535641796511,
+          -0.04163535641796517,
           0.0022506966005891435
         ]
       },
       "false_regions_per_frame": {
         "delta": 0.5854166666666671,
         "ci95": [
-          0.2708072916666655,
+          0.27080729166666473,
           0.911458333333333
         ]
       }
     },
     "unet_sam - unet_ref": {
       "pixel_iou": {
-        "delta": 0.0710054925408512,
+        "delta": 0.07200760240852017,
         "ci95": [
-          0.010093200480465612,
-          0.11686178834610966
+          0.012813129157844072,
+          0.1168116889066632
         ]
       },
       "object_recall": {
         "delta": 0.008142493638676862,
         "ci95": [
-          -0.022632341062216562,
-          0.038062360132423374
+          -0.022632341062216673,
+          0.03806236013242327
         ]
       },
       "false_regions_per_frame": {
         "delta": 1.0750000000000002,
         "ci95": [
-          0.782265625,
-          1.3447916666666666
+          0.7822656249999995,
+          1.344791666666667
         ]
       }
     },
     "seg_sam - seg_ref": {
       "pixel_iou": {
-        "delta": 0.12707544146887784,
+        "delta": 0.12716768676363593,
         "ci95": [
-          0.06422212671186334,
-          0.15842515903782792
+          0.06263419439685407,
+          0.1584101803097575
         ]
       },
       "object_recall": {
-        "delta": 0.061832061068702315,
+        "delta": 0.061832061068702426,
         "ci95": [
-          0.02572168647458395,
-          0.10075786713286708
+          0.025721686474583835,
+          0.10075786713286719
         ]
       },
       "false_regions_per_frame": {
         "delta": 1.225,
         "ci95": [
-          0.9072916666666667,
+          0.9072916666666666,
           1.5666927083333329
         ]
       }
     },
     "boxes_sam - boxes_ref": {
       "object_recall": {
-        "delta": 0.0447837150127226,
+        "delta": 0.04478371501272238,
         "ci95": [
-          0.008597900463258167,
-          0.08363247339084459
+          0.008597900463258168,
+          0.08363247339084448
         ]
       },
       "false_regions_per_frame": {
         "delta": 0.2124999999999999,
         "ci95": [
-          0.05309895833333323,
-          0.36356770833333296
+          0.05309895833333324,
+          0.36356770833333335
         ]
       }
     }

@@ -30,3 +30,7 @@ Apply these rules to the main text, appendices, captions, tables and embedded fi
 - ISOD connected-mask-region analysis is an approximation of objects; distinguish it from SAM instance IDs and physical range/size.
 
 - Omit the extra failure montage and cable-example appendix. Keep the existing main cloth result and seed verification; do not add another cloth comparison. Runtime is supporting evidence: retain the matched SAM/YOLO latency comparison and short setup only, without a separate cost appendix or memory/parameter/forward-only tables.
+
+- Present performance comparisons as signed changes with an explicit baseline and metric; leave absolute scores in the tables. Compute differences before rounding (three decimals for bounded scores, two for false regions/frame). Bootstrap and table scores must use the same estimator: average per-seed scores.
+
+- Write confidence intervals explicitly with “95% confidence interval: lower to upper,” next to the corresponding metric. Avoid unlabeled brackets. Distinguish real unannotated obstacles from erroneous foreground when interpreting false-region counts.

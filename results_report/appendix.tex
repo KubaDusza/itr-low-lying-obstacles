@@ -84,11 +84,12 @@ $5\times10^{-4}$) and linear decay. Box inference uses confidence 0.25
 and NMS IoU 0.7. YOLOv8n-seg checkpoints are checked every five epochs;
 selection criteria are in Table~\ref{tab:models}.
 
-\textbf{Inference speed.} Table~\ref{tab:inference-cost} measures single-image
-latency including preprocessing, inference and transfer to CPU, after
-warm-up (three CPU passes, 15 GPU passes). CPU uses float32; GPU uses
-float16 for YOLO and bfloat16 for SAM. SAM shares image features across
-its three prompts. These are server measurements, not on-robot timings.
+\textbf{Inference speed.} Table~\ref{tab:inference-cost} compares SAM and
+YOLO on the same CPU: float32, eight threads, three timed images after
+warm-up, including preprocessing and transfer back to CPU. SAM shares
+image features across three prompts. GTE RTX~3090 measurements
+time model forward passes only: float32, batch one, 640$\times$448 inputs, 30 warm-ups and
+100 passes, with inputs already on the GPU.
 
 \input{inference_cost_table.tex}
 

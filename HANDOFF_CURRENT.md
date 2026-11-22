@@ -80,3 +80,18 @@ Numeric table highlighting uses comparable label-source groups, includes display
 ## Current PDF:13pages (supersedes16-page status)
 
 Removed the entire extra failure-analysis appendix, including the isolated-region gallery and two cable panels. Existing main cloth comparison and all-seed verification are retained; no new cloth figure was added. Removed the cost appendix, memory/parameter and forward-only timing tables. Its core two-row SAM/YOLO CPU/GPU end-to-end latency comparison is now in AppendixB, with brief setup details. User wants only evidence serving the report's main story. Original assets/data remain in Git; no experiments or scores changed. Audit/render checks passed; main results/references still end on6.
+
+## Latest numerical presentation update
+
+Performance comparisons in prose now use signed deltas; absolute scores stay in tables. Bootstrap now computes each seed's score separately before averaging (matching table means), rather than pooling seeds before IoU division. GTE RGB-D−RGB IoU is **+0.068 [95%CI +0.030,+0.104]**, superseding historical +0.069 wording. Audit asserts all finite arm estimates match the table means. No predictions/training/checkpoints/table metrics changed; current report13pages. See revision log for details.
+
+## Latest wording/verification
+
+Confidence intervals are written explicitly (“95% confidence interval: lower to upper”), attached to each metric; no bracket shorthand. Added that detections of real but unannotated floor objects can be useful for navigation, while incomplete references penalize them. Bootstrap now applies the same pixel exclusions as canonical scores as well as the same mean-of-seed estimator. Audit proves every finite arm point equals the table mean. Both datasets' absolute model metrics are unchanged. Regenerated the inline methodology diff after its interval-wording edit. Current13-page PDF and refreshed diff were rendered/reviewed; all checks passed.
+
+## 2026-11-22 ~23:00 CET (Claude, after Codex cut-off)
+
+- Codex's last uncommitted edits (signed deltas, explicit CIs, Fig. cloth paragraph, "higher pixel IoU can hide missed obstacles", recap removed from conclusion, compact cost table) were kept.
+- Conclusion had lost all strengths/limitations (rubric item). Replaced Codex's stray capacity line with one plain paragraph: depth test compares three versions of one network; every result checked on a second dataset/camera/room; limits = GTE-Floor is one room with seven object sets, images not a driving robot, object heights not measured. Future work aligned (measured heights, tests on the driving robot, prop ignore regions, better SAM-label training). Jakub rejected the earlier detailed limitations (test-reference agreement numbers etc.) as irrelevant — keep this short version.
+- Removed the forced \clearpage after the State of the Art: methodology now starts on page 2 (Jakub noticed the split). Moved the cloth figure before the distance figure in the source so both land on page 5 with the results (cloth is now Fig. 3, distance Fig. 4; refs are \ref so text is consistent). Conclusion + references on page 6; appendices start page 7; 13 pages total.
+- Methodology-feedback cropping comment: Appendix A object photos are already compact strips sharing the page; considered addressed.

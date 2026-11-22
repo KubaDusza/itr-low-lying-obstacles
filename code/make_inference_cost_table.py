@@ -1,19 +1,42 @@
-"""Write a short hardware-cost table from measured, verified inference runs."""
+"""Compact CPU comparison and separately labeled saved GTE GPU timings."""
 import json
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1];base=ROOT/'results/extended_training_20261122/cost';out=ROOT/'results_report'
-lines=[r'\begin{table}[H]',r'\caption{End-to-end latency (ms).}\label{tab:inference-cost}',r'\centering\small',r'\begin{tabular}{lrr}',r'\toprule Hardware & YOLOv8n boxes & SAM 3 (three prompts)\\\midrule']
-summary={}
-for device in ['cpu','cuda']:
- d=json.loads((base/f'{device}.json').read_text());assert d['complete'] and (base/f'{device}.VERIFIED').exists()
- yolo=next(r for r in d['rows'] if r['model'].startswith('YOLO'))
- sam=next(r for r in d['rows'] if r['model'].startswith('SAM'))
- hardware='Xeon Gold 6230, 8 threads' if device=='cpu' else 'H200 MIG (71 GiB)'
- assert 'H200 MIG' in sam['hardware'] if device=='cuda' else True
- cells=[f'{r["median_ms"]:.2f}' for r in [yolo,sam]]
- best=min(yolo['median_ms'],sam['median_ms'])
- cells=[r'\textbf{'+v+'}' if r['median_ms']==best else v for r,v in zip([yolo,sam],cells)]
- lines.append(hardware+' & '+' & '.join(cells)+r'\\')
- summary[device]=dict(sam_to_yolo_latency=sam['median_ms']/yolo['median_ms'],hardware=yolo['hardware'])
-lines +=[r'\bottomrule\end{tabular}',r'\end{table}'];(out/'inference_cost_table.tex').write_text('\n'.join(lines)+'\n');(base/'comparison.json').write_text(json.dumps(summary,indent=2)+'\n')
-print(json.dumps(summary))
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / 'results/extended_training_20261122/cost'
+OUT = ROOT / 'results_report'
+cpu = json.loads((BASE / 'cpu.json').read_text())
+assert cpu['complete'] and (BASE / 'cpu.VERIFIED').exists()
+profile = json.loads((ROOT / 'results/frozen_v1/shire/model-profile.json').read_text())
+assert profile['gpu'] == 'NVIDIA GeForce RTX 3090'
+assert profile['dtype'] == 'float32' and profile['batch'] == 1
+
+lines = [r'\begin{table}[H]', r'\caption{CPU and GPU latency (ms).}\label{tab:inference-cost}',
+         r'\centering\footnotesize', r'\setlength{\tabcolsep}{4pt}',
+         r'\begin{minipage}[t]{.47\textwidth}\centering',
+         r'\begin{tabular}{lr}\toprule',
+         r'\multicolumn{2}{c}{Xeon Gold 6230, 8 threads}\\',
+         r'Pipeline & End-to-end\\\midrule']
+rows = [next(r for r in cpu['rows'] if r['model'].startswith(prefix)) for prefix in ['YOLO', 'SAM']]
+for name, row in zip(['YOLOv8n boxes', 'SAM 3, three prompts'], rows):
+    value = f"{row['median_ms']:.2f}"
+    if row['median_ms'] == min(r['median_ms'] for r in rows):
+        value = r'\textbf{' + value + '}'
+    lines.append(name + ' & ' + value + r'\\')
+lines += [r'\bottomrule\end{tabular}\end{minipage}\hfill',
+          r'\begin{minipage}[t]{.47\textwidth}\centering',
+          r'\begin{tabular}{lr}\toprule',
+          r'\multicolumn{2}{c}{GeForce RTX 3090}\\',
+          r'Model & Forward only\\\midrule']
+names = [('esanet_rgb', 'ESANet RGB'), ('esanet_depth', 'ESANet D'), ('esanet_rgbd', 'ESANet RGB-D'),
+         ('unet_rgb', 'U-Net'), ('yolov8n_seg_rgb', 'YOLOv8n-seg')]
+best = min(profile['models'][key]['forward_median_ms'] for key, _ in names)
+for key, label in names:
+    value = profile['models'][key]['forward_median_ms']
+    cell = f'{value:.2f}'
+    if value == best:
+        cell = r'\textbf{' + cell + '}'
+    lines.append(label + ' & ' + cell + r'\\')
+lines += [r'\bottomrule\end{tabular}\end{minipage}', r'\end{table}']
+(OUT / 'inference_cost_table.tex').write_text('\n'.join(lines) + '\n')
+print('CPU comparison and saved RTX 3090 model timings written.')

@@ -59,7 +59,7 @@
       "reason": "Report GTE pixel IoU for filled boxes consistently with ISOD; regenerate all final assets"
     }
   ],
-  "pdf_sha256": "bda25be23647bb4128b5e1439d33a2024e971aab5ece9cb13e044ae1063c4fa4",
+  "pdf_sha256": "b442d7d766e7b757a7af6f352ab86c99c9204356257dcac2ca22a52ec379e8d1",
   "post_review": {
     "at": "2026-11-22 21:48 CET",
     "changes": [
@@ -94,5 +94,21 @@
     ],
     "retained": "two-row matched SAM/YOLO end-to-end latency comparison in training appendix",
     "new_cloth_figure_added": false
+  },
+  "signed_comparison_review": {
+    "at": "2026-11-22 22:19 CET",
+    "format": "signed changes for accuracy comparisons; absolute scores remain in tables",
+    "bootstrap_estimator": "mean of three per-seed scores after each paired recording resample",
+    "gte_rgbd_minus_rgb_iou": 0.06780174270319772,
+    "existing_table_scores_changed": false,
+    "bootstrap_point_matches_all_table_means": true
+  },
+  "explicit_intervals_review": {
+    "at": "2026-11-22 22:24 CET",
+    "pages": 13,
+    "confidence_intervals": "explicit 95% confidence interval, lower to upper; no bracket shorthand",
+    "bootstrap_points_match_table_means": true,
+    "canonical_pixel_domain_applied": true,
+    "unannotated_real_objects": "useful obstacle detections, but counted as false regions by incomplete references"
   }
 }

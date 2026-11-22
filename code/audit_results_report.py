@@ -50,6 +50,12 @@ def main():
    run_names.append(name);cohorts.setdefault('YOLOv8n boxes',[]).append(name)
  training=json.loads((ROOT/'results/results_report_20261122/revision/training_audit.json').read_text());assert len(training['ESANet'])==18 and all(r['epochs']==500 for r in training['ESANet'])
  numbers=json.loads((ROOT/'results/results_report_20261122/report_numbers.json').read_text())
+ bootstrap=json.loads((ROOT/'results/results_report_20261122/revision/bootstrap_contrasts.json').read_text())
+ families={'rgb':'ESANet RGB','d':'ESANet D','rgbd':'ESANet RGB-D','unet':'U-Net','seg':'YOLOv8n-seg','boxes':'YOLOv8n boxes'}
+ for arm,metrics in bootstrap['arms'].items():
+  family,source=arm.rsplit('_',1);key=families[family]+' / '+('ref' if source=='ref' else 'SAM')
+  for metric,value in metrics.items():
+   if math.isfinite(value):assert abs(value-numbers['gte'][key][metric]['mean'])<1e-12,(arm,metric,'bootstrap and table estimators differ')
  learned=[f'{family} / {source}' for family in ['ESANet RGB','ESANet D','ESANet RGB-D','U-Net','YOLOv8n-seg','YOLOv8n boxes'] for source in ['ref','SAM']]
  for dataset in ['gte','isod300']:
   for arm in learned:

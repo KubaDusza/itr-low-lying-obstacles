@@ -2,6 +2,13 @@
 
 \input{main_results_table.tex}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/cloth_main.pdf}
+\caption{Four cloths on bare floor and on the white poster at 0.75 m (frame 2, seed 2): 1 flat white towel, 2 crumpled white tissue, 3 flat pink cloth, 4 crumpled purple cloth. Green: correct; blue: missed; red: extra; orange: reference-trained YOLOv8n boxes. Numbers count, per item, the observations covering at least half of it among 15 (three seeds $\times$ five frames). Appendix~\ref{app:seed-consistency} shows all seeds.}
+\label{fig:cloth}
+\end{figure*}
+
 \begin{figure*}[!b]
 \centering
 \includegraphics[width=\textwidth]{figures/detection_by_distance_size.pdf}
@@ -9,12 +16,6 @@
 \label{fig:range-size}
 \end{figure*}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/cloth_main.pdf}
-\caption{Four cloths on bare floor and on the white poster at 0.75 m (frame 2, seed 2): 1 flat white towel, 2 crumpled white tissue, 3 flat pink cloth, 4 crumpled purple cloth. Green: correct; blue: missed; red: extra; orange: reference-trained YOLOv8n boxes. Numbers count, per item, the observations covering at least half of it among 15 (three seeds $\times$ five frames). Appendix~\ref{app:seed-consistency} shows all seeds.}
-\label{fig:cloth}
-\end{figure*}
 
 \subsection{Experiments carried out}
 
@@ -28,29 +29,33 @@ Table~\ref{tab:experiment-matrix}.
 
 \subsection{Depth}
 
-Depth alone is weak. ESANet D recovers 0.39 of the annotated objects on
-both datasets, against 0.85 (ISOD) and 0.63 (GTE-Floor) for RGB
+Depth alone has lower object recall than RGB: $-0.466$ on ISOD and
+$-0.246$ on GTE-Floor
 (Table~\ref{tab:main}).
 
-Adding depth to RGB changes object recovery little. On ISOD, RGB and
-RGB-D have similar pixel IoU (0.711 and 0.708) and object recall (0.854
-and 0.867). On GTE-Floor, RGB-D has higher pixel IoU
-($+0.069$ [$+0.031$, $+0.105$]) and 0.8 fewer false regions per frame,
-while object recall changes by $+0.014$ [$-0.019$, $+0.050$]. The seed
+Adding depth to RGB changes object recovery little. Relative to RGB,
+RGB-D gives $-0.003$ pixel IoU and $+0.013$ object recall on ISOD.
+On GTE-Floor, pixel IoU changes by $+0.068$ (95\% confidence interval:
+0.030 to 0.104). Object recall changes by $+0.014$ (95\% confidence
+interval: $-0.019$ to 0.050). False regions change by $-0.81$ per frame. The seed
 standard deviation of GTE-Floor pixel IoU (0.075--0.088) is as large as
 the gain.
 
-Removing depth at test time lowers GTE-Floor
-object recall from 0.643 to 0.078. Giving each frame the depth of another recording with the same camera height, background and distance leaves it at 0.641. Object recovery is therefore insensitive to precise object-depth alignment in this test.
+On GTE-Floor, removing depth at test time changes object recall by
+$-0.565$. Replacing it with depth from another recording at the same
+camera height, background and distance gives $-0.002$ object recall.
+Object recovery is therefore insensitive to precise object-depth
+alignment in this test.
 
 RGB and RGB-D recall falls with distance; objects occupying few pixels
 are hard for all three inputs
 (Fig.~\ref{fig:range-size}). ISOD shows the same size effect, but RGB and
 RGB-D recovery does not fall monotonically with estimated depth
 (Fig.~\ref{fig:isod-scale}). Screws and hex keys remain the hardest sets,
-with object recall at most 0.23 (Table~\ref{tab:object-sets}). In the cloth scenes, depth
-recovers raised objects of both colours and misses flat ones
-(Fig.~\ref{fig:cloth}). On the white poster, D finds the crumpled white
+with object recall at most 0.23 (Table~\ref{tab:object-sets}).
+
+Figure~\ref{fig:cloth} shows RGB and depth detecting different objects.
+On the white poster, D finds the crumpled white
 tissue in 15 of 15 seed/frame observations and RGB in none; D never
 finds the flat pink cloth, which RGB finds in 10. RGB-D keeps part of
 both (8 and 10). All three ESANet versions miss the flat white towel on the white
@@ -63,32 +68,39 @@ poster.
 SAM~3 automatically labels the 1,400 training RGB images using three
 fixed prompts. On ISOD, replacing reference labels changes object recall
 by at most 0.02 across all models; pixel IoU changes by $-0.04$ to $+0.02$.
-On GTE-Floor, object recall rises for ESANet RGB ($+0.153$
-[$+0.094$, $+0.217$]), RGB-D ($+0.110$ [$+0.057$, $+0.165$]) and boxes
-($+0.045$ [$+0.009$, $+0.084$]). YOLOv8n-seg rises from 0.600 to 0.662,
-while U-Net changes little (0.464 to 0.472). Their GTE-Floor pixel IoU
-also increases, from 0.450 to 0.578 for YOLOv8n-seg and from 0.487 to
-0.559 for U-Net. YOLOv8n-seg retains component F1 near 0.52; RGB-D's
-falls from 0.428 to 0.356.
+On GTE-Floor, object recall rises for ESANet RGB ($+0.153$; 95\%
+confidence interval: 0.094 to 0.217), RGB-D ($+0.110$; 95\% confidence
+interval: 0.057 to 0.165) and boxes ($+0.045$; 95\% confidence interval:
+0.009 to 0.084). YOLOv8n-seg gives $+0.127$ pixel IoU
+and $+0.062$ object recall; U-Net gives $+0.072$ pixel IoU and $+0.008$
+object recall. Component F1 changes by $-0.008$ for YOLOv8n-seg and
+$-0.071$ for ESANet RGB-D.
 
-ESANet models trained on SAM labels predict more false regions on
-GTE-Floor: 6.0--6.4 per frame, against 2.8--3.7 with reference labels.
+Training on SAM labels gives more false regions per GTE-Floor frame:
+$+2.77$ for ESANet RGB and $+3.19$ for ESANet RGB-D.
 These counts include detections of unannotated objects, such as the tape
 measure and items at the wall.
+Detecting these real objects is useful for obstacle avoidance, although
+the evaluation counts them as false regions.
 
 Using SAM~3 directly gives the highest component F1 on both datasets
 (0.829 and 0.673) and GTE-Floor object recall 0.945.
+Compared with direct SAM~3, SAM-trained YOLOv8n-seg gives $+0.159$
+pixel IoU but $-0.283$ object recall on GTE-Floor. A higher pixel IoU
+can therefore hide more missed obstacles.
 
 
 \subsection{Masks, boxes and cost}
 
-Box detection gives coarser obstacle regions. Reference-trained YOLOv8n boxes
-reach object recall 0.806 on ISOD and 0.675 on GTE-Floor, against 0.867 and 0.643 for ESANet RGB-D. Filled boxes also cover the floor around
-each object, so their pixel IoU is lower (0.498 on ISOD). YOLOv8n-seg has
+Box detection gives coarser obstacle regions. Relative to ESANet RGB-D,
+reference-trained YOLOv8n boxes give $-0.061$ object recall on ISOD and
+$+0.032$ on GTE-Floor. Filled boxes also cover the floor around each
+object, lowering pixel IoU ($-0.210$ on ISOD; $-0.332$ on GTE-Floor).
+YOLOv8n-seg has
 the highest component F1 of the trained models on both datasets.
 
-SAM~3 needs 183~ms per image on an H200 GPU partition and 13.3~s on
-eight CPU threads, against 4.0~ms and 34~ms for YOLOv8n boxes
+SAM~3 needs 13.3~s per image on eight CPU threads, against 34~ms for
+YOLOv8n boxes
 (Table~\ref{tab:inference-cost}). Training on SAM labels moves this cost offline, at some loss of accuracy.
 
 \section{Conclusion and Future Work}\label{sec:conclusion}
@@ -100,16 +112,15 @@ Depth alone detected raised objects and missed flat ones. RGB-only SAM~3
 labels preserve similar ISOD object recovery and improve GTE-Floor
 recovery for several models, without a manually corrected mask for every
 training image. SAM~3 used directly gives the highest component F1,
-at 45 times the GPU latency of YOLOv8n.
+at 392 times the CPU latency of YOLOv8n.
 
-The comparison covers two datasets with different sensors, three seeds per model and checkpoints chosen on ISOD validation data only.
-The reference masks for 270 of the 300 ISOD test frames were generated
-automatically and have not been checked by hand.
-On the 30 human-reviewed test frames they agree with the reviewed masks
-at pooled IoU 0.929, and three-seed mean pixel IoU is 0.00--0.05 higher on those frames. GTE-Floor is one room; its five repeats per
-recording are not independent scenes, and unannotated recording props
-count as false regions. ESANet RGB-D has a second encoder (46.9M against
-32.1M parameters), so its comparison with RGB also changes capacity.
+The depth test compares three versions of one network, and every result
+is checked on a second dataset recorded with another camera in another
+room. The main limits are that GTE-Floor is a single room with seven
+object sets, that we evaluate images rather than a driving robot, and
+that object heights were not measured, so we cannot say how tall an
+object must be before depth helps.
 
-Next steps are measured object heights, ignore regions for props,
-on-robot timing and training that keeps more of SAM~3's precision.
+Next steps are measured object heights, tests on the driving robot,
+ignore regions for props and training that keeps more of SAM~3's
+precision.

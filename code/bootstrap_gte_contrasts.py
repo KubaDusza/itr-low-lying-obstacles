@@ -1,8 +1,9 @@
 """Paired recording bootstrap for the report's GTE-Floor contrasts.
 
 Resamples the 64 recordings with replacement (10,000 draws). In each draw every arm pools its
-pixel/object counts over the drawn recordings and its three seeds, so the interval reflects
-scene sampling with training variation averaged; seed SD is reported separately.
+pixel/object counts over the drawn recordings separately for each seed, then averages
+the three scores, matching the report tables. Intervals reflect scene sampling;
+seed SD is reported separately.
 """
 import csv
 import json
@@ -10,6 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 REV = ROOT / 'results/results_report_20261122/revision'
@@ -34,28 +36,51 @@ CONTRASTS = [('rgbd_ref', 'rgb_ref'), ('d_ref', 'rgb_ref'), ('rgb_sam', 'rgb_ref
 
 
 def per_recording():
-    """arm -> recording -> summed counts over seeds and frames."""
-    rec = defaultdict(lambda: defaultdict(lambda: np.zeros(6)))  # inter, union, objects, covered, fp50, frames
-    model_arm = {m: a for a, ms in ARMS.items() for m in ms}
+    """arm -> recording -> seed x counts, keeping seed-level ratios separate."""
+    rec = defaultdict(lambda: defaultdict(lambda: np.zeros((3, 6))))  # inter, union, objects, covered, fp50, frames
+    model_arm = {m: (a, seed) for a, ms in ARMS.items() for seed, m in enumerate(ms)}
+    # Legacy frame exports include a few pixels excluded by the canonical score.
+    # Apply the existing scoring mask before resampling, preserving table metrics.
+    summary = json.loads((REV / 'summary.json').read_text())['source_runs']
+    manifest = json.loads((ROOT / 'results/gte_instance_proposals_20261121/manifest.json').read_text())
+    ignored = {}
+    for frame in manifest['frames']:
+        uncertain = [o['id'] for o in frame['objects'] if o['unit'] == 'uncertain_reference_fragment']
+        if uncertain:
+            ids = np.asarray(Image.open(ROOT / 'results/gte_instance_proposals_20261121' / frame['path']))
+            mask = np.isin(ids, uncertain)
+            gt = np.asarray(Image.open(ROOT / 'data/OWN_manual' / f"{frame['recording']}_{frame['frame']}.png")) > 0
+            assert gt[mask].all()
+            ignored[frame['recording'], str(frame['frame'])] = mask
     for r in csv.DictReader((REV / 'frames.csv').open()):
-        a = model_arm.get(r['model'])
-        if a:
-            rec[a][r['recording']] += [int(r['pixel_inter']), int(r['pixel_union']), 0, 0, int(r['fp50']), 1]
+        key = model_arm.get(r['model'])
+        if key:
+            a, seed = key
+            inter, union = int(r['pixel_inter']), int(r['pixel_union'])
+            mask = ignored.get((r['recording'], r['frame']))
+            if mask is not None:
+                path = ROOT / summary[r['model']]['predictions'] / r['recording'] / f"{r['frame']}.png"
+                pred = np.asarray(Image.open(path)) > 0
+                inter -= int((pred & mask).sum()); union -= int(mask.sum())
+            rec[a][r['recording']][seed] += [inter, union, 0, 0, int(r['fp50']), 1]
     for r in csv.DictReader((REV / 'objects.csv').open()):
-        a = model_arm.get(r['model'])
-        if a:
-            rec[a][r['recording']] += [0, 0, 1, float(r['coverage']) >= .5, 0, 0]
+        key = model_arm.get(r['model'])
+        if key:
+            a, seed = key
+            rec[a][r['recording']][seed] += [0, 0, 1, float(r['coverage']) >= .5, 0, 0]
     for r in csv.DictReader((REV / 'native_component_frames.csv').open()):
-        a = model_arm.get(r['model'])
-        if a:
-            rec[a][r['recording']] += [0, 0, int(r['references']), int(r['covered']), int(r['false_components']), 1]
+        key = model_arm.get(r['model'])
+        if key:
+            a, seed = key
+            rec[a][r['recording']][seed] += [int(r.get('pixel_inter', 0)), int(r.get('pixel_union', 0)), int(r['references']), int(r['covered']), int(r['false_components']), 1]
     return rec
 
 
 def metrics(c):
     with np.errstate(invalid='ignore', divide='ignore'):
-        return dict(pixel_iou=c[..., 0] / c[..., 1], object_recall=c[..., 3] / c[..., 2],
-                    false_regions_per_frame=c[..., 4] / c[..., 5])
+        return dict(pixel_iou=(c[..., 0] / c[..., 1]).mean(axis=-1),
+                    object_recall=(c[..., 3] / c[..., 2]).mean(axis=-1),
+                    false_regions_per_frame=(c[..., 4] / c[..., 5]).mean(axis=-1))
 
 
 def main():
@@ -70,7 +95,7 @@ def main():
     boot = {}
     for a, x in arr.items():
         point = metrics(x.sum(0))
-        boot[a] = metrics(counts @ x)
+        boot[a] = metrics((counts @ x.reshape(len(recordings), -1)).reshape(B, 3, 6))
         out['arms'][a] = {k: float(v) for k, v in point.items()}
     for a, b in CONTRASTS:
         res = {}

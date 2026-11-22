@@ -41,7 +41,8 @@ of GTE-Floor pixel IoU (0.084--0.090) is larger than the gain.
 On GTE-Floor, removing depth at test time changes object recall by
 $-0.565$. Replacing it with depth from another recording at the same
 camera height, background and distance gives $-0.002$ object recall.
-Object recovery is therefore insensitive to precise object-depth alignment in this test (Fig.~\ref{fig:findings}a).
+The model therefore needs a depth input but barely uses the depth of the
+objects themselves (Fig.~\ref{fig:findings}a).
 
 RGB and RGB-D recall falls with distance; objects occupying few pixels
 are hard for all three inputs
@@ -88,7 +89,7 @@ Compared with direct SAM~3, SAM-trained YOLOv8n-seg gives $+0.056$ pixel IoU but
 
 \subsection{Masks, boxes and cost}
 
-Box detection gives coarser obstacle regions. Relative to ESANet RGB-D,
+Boxes find about as many objects as masks but cover more floor. Relative to ESANet RGB-D,
 reference-trained YOLOv8n boxes give $-0.061$ object recall on ISOD and
 $+0.032$ on GTE-Floor. Filled boxes also cover the floor around each
 object, lowering pixel IoU ($-0.210$ on ISOD; $-0.336$ on GTE-Floor).
@@ -103,8 +104,9 @@ YOLOv8n boxes
 
 Depth does not help these models find more low-lying obstacles on
 average. Adding depth to RGB changed object recall by about $+0.01$ on
-both datasets, and giving the RGB-D model another scene's depth left its
-recall unchanged, so the fused model relies mainly on color. Depth helps
+both datasets, and giving the RGB-D model another scene's depth left its recall
+unchanged, so the fused model needs a depth input but barely uses the
+depth of the objects themselves. Depth helps
 in specific cases: raised objects with the same color as the
 background, such as the crumpled white tissue on the white poster, which
 depth found in all 15 observations and RGB in none. Depth alone misses

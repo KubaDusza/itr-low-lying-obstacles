@@ -35,9 +35,7 @@ $-0.246$ on GTE-Floor
 
 Adding depth to RGB changes object recovery little. Relative to RGB,
 RGB-D gives $-0.003$ pixel IoU and $+0.013$ object recall on ISOD.
-On GTE-Floor, pixel IoU changes by $+0.053$ (95\% confidence interval:
-0.012 to 0.089). Object recall changes by $+0.014$ (95\% confidence
-interval: $-0.019$ to 0.050). False regions change by $-0.32$ per frame. The seed standard deviation
+On GTE-Floor, pixel IoU changes by $+0.053\pm0.041$. Object recall changes by $+0.014\pm0.036$. False regions change by $-0.32$ per frame. The seed standard deviation
 of GTE-Floor pixel IoU (0.084--0.090) is larger than the gain.
 
 On GTE-Floor, removing depth at test time changes object recall by
@@ -73,10 +71,7 @@ poster.
 
 SAM~3 automatically labels the 1,400 training RGB images using three fixed prompts. These labels match the reference masks at pixel IoU 0.60 on the 300 validation frames and 0.73 on the 300 test frames (Appendix~\ref{app:teacher}). On ISOD, replacing reference labels changes object recall
 by at most 0.02 across all models; pixel IoU changes by $-0.04$ to $+0.02$.
-On GTE-Floor, object recall rises for ESANet RGB ($+0.153$; 95\%
-confidence interval: 0.094 to 0.217), RGB-D ($+0.110$; 95\% confidence
-interval: 0.057 to 0.165) and boxes ($+0.045$; 95\% confidence interval:
-0.009 to 0.084). YOLOv8n-seg gives $+0.133$ pixel IoU
+On GTE-Floor, object recall rises for ESANet RGB ($+0.153\pm0.064$), RGB-D ($+0.110\pm0.055$) and boxes ($+0.045\pm0.039$). YOLOv8n-seg gives $+0.133$ pixel IoU
 and $+0.062$ object recall; U-Net gives $+0.092$ pixel IoU and $+0.008$
 object recall. Pixel IoU also rises for ESANet RGB ($+0.077$) and RGB-D
 ($+0.058$). Component F1 changes by $+0.040$ for YOLOv8n-seg and

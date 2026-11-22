@@ -175,9 +175,9 @@ def esanet_curves():
             ax.set_title(f'{label}: {metric}', fontsize=9); ax.set_xlabel('Epoch')
             ax.grid(axis='y', color='.88', lw=.5); ax.spines[['top', 'right']].set_visible(False)
             if col == 2: ax.set_ylim(0, 1)
-    limit = max(axes[r, c].dataLim.ymax for r in range(3) for c in (0, 1)) * 1.04
-    for r in range(3):
-        for c in (0, 1): axes[r, c].set_ylim(0, limit)
+    for c in (0, 1):  # training and validation loss each get one shared scale across modalities
+        limit = max(axes[r, c].dataLim.ymax for r in range(3)) * 1.04
+        for r in range(3): axes[r, c].set_ylim(0, limit)
     axes[0, 0].legend(frameon=False, fontsize=8)
     fig.tight_layout(pad=.7); save(fig, 'appendix_esanet_curves')
     return chosen

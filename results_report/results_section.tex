@@ -23,13 +23,13 @@ All learned models were trained on ISOD and evaluated without
 fine-tuning on the 300 test frames from its three held-out locations and
 on the 320 GTE-Floor frames. Each trained model (ESANet RGB, D and RGB-D, U-Net, YOLOv8n-seg and the
 YOLOv8n box detector) was trained twice: once on the reference labels
-and once on the automatic SAM~3 labels. Every run is repeated with three seeds,
-giving the 36 runs listed in
+and once on the automatic SAM~3 labels. Each of these 12 model and label combinations is trained with three
+seeds, giving the 36 runs listed in
 Table~\ref{tab:experiment-matrix}.
 
 \subsection{Depth}
 
-Depth alone has lower object recall than RGB: $-0.466$ on ISOD and
+ESANet D has lower object recall than ESANet RGB: $-0.466$ on ISOD and
 $-0.246$ on GTE-Floor
 (Table~\ref{tab:main}).
 
@@ -70,7 +70,8 @@ poster.
 
 \subsection{Automatic labels}
 
-SAM~3 automatically labels the 1,400 training RGB images using three fixed prompts. These labels match the reference masks at pixel IoU 0.60 on the 300 validation frames and 0.73 on the 300 test frames (Appendix~\ref{app:teacher}). On ISOD, replacing reference labels changes object recall
+SAM~3 automatically labels the 1,400 training RGB images using three fixed prompts. These labels match the reference masks at pixel IoU 0.60 on the 300 validation frames and 0.73 on the 300 test frames (Appendix~\ref{app:teacher}). On ISOD, replacing the reference labels with SAM~3 labels changes object
+recall
 by at most 0.02 across all models; pixel IoU changes by $-0.04$ to $+0.02$.
 On GTE-Floor, object recall rises for ESANet RGB ($+0.153\pm0.064$), RGB-D ($+0.110\pm0.055$) and boxes ($+0.045\pm0.039$). YOLOv8n-seg gives $+0.133$ pixel IoU
 and $+0.062$ object recall; U-Net gives $+0.092$ pixel IoU and $+0.008$
@@ -91,14 +92,14 @@ Compared with direct SAM~3, SAM-trained YOLOv8n-seg gives $+0.056$ pixel IoU but
 
 Boxes find about as many objects as masks but cover more floor. Relative to ESANet RGB-D,
 reference-trained YOLOv8n boxes give $-0.061$ object recall on ISOD and
-$+0.032$ on GTE-Floor. Filled boxes also cover the floor around each
-object, lowering pixel IoU ($-0.210$ on ISOD; $-0.336$ on GTE-Floor).
+$+0.032$ on GTE-Floor. This lowers their pixel IoU ($-0.210$ on ISOD; $-0.336$ on GTE-Floor).
 YOLOv8n-seg has
 the highest component F1 of the trained models on both datasets.
 
 SAM~3 needs 13.3~s per image on eight CPU threads, against 34~ms for
 YOLOv8n boxes
-(Table~\ref{tab:inference-cost}). Training on SAM labels moves this cost offline, at some loss of accuracy.
+(Table~\ref{tab:inference-cost}). Training a small model on SAM labels moves this cost offline, at some
+loss of accuracy compared with using SAM~3 directly.
 
 \section{Conclusion and Future Work}\label{sec:conclusion}
 
@@ -109,8 +110,8 @@ unchanged, so the fused model needs a depth input but barely uses the
 depth of the objects themselves. Depth helps
 in specific cases: raised objects with the same color as the
 background, such as the crumpled white tissue on the white poster, which
-depth found in all 15 observations and RGB in none. Depth alone misses
-flat objects and finds 0.25--0.47 fewer objects than RGB.
+depth found in all 15 observations and RGB in none. Depth alone misses flat objects and has 0.25--0.47 lower object recall
+than RGB.
 
 Automatic SAM~3 labels can replace hand-corrected training labels for
 this task. Models trained on them, without any human annotation of the

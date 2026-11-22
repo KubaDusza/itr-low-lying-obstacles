@@ -12,7 +12,7 @@ def expanded(p):
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--visual-reviewed',action='store_true');a=ap.parse_args()
  text=expanded(REPORT/'REPORT.tex');main_source=(REPORT/'REPORT.tex').read_text();original=(ROOT/'methodology_report/REPORT.tex').read_text()
- def survey(t):return t[t.index(r'\section{Introduction}'):t.index(r'\section{Methodology}')]
+ def survey(t):return re.sub(r'\\(clearpage|newpage)\s*','',t[t.index(r'\section{Introduction}'):t.index(r'\section{Methodology}')]).strip()  # page breaks are layout, not survey text
  assert survey(main_source)==survey(original)
  pdf=pymupdf.open(REPORT/'REPORT.pdf');texts=[p.get_text() for p in pdf]
  locations={}

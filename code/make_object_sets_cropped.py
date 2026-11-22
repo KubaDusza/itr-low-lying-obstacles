@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'figures/dataset'
 OUT = ROOT / 'results_report/figures/object_sets.png'
 # (file, label, top, bottom) as fractions of the oriented photo height
-PANELS = [('1_cables.jpg', '(a) Cables', .18, .74), ('2_tapes.jpg', '(b) Tape rolls', .22, .62),
-          ('3_hexkeys.jpg', '(c) Hex keys and square', .14, .66), ('4_random.jpg', '(d) Mixed small items', .13, .66),
+PANELS = [('1_cables.jpg', '(a) Cables', .13, .86), ('2_tapes.jpg', '(b) Tape rolls', .17, .72),
+          ('3_hexkeys.jpg', '(c) Hex keys and square', .10, .76), ('4_random.jpg', '(d) Mixed small items', .13, .66),
           ('5_screws.jpg', '(e) Screws and bolts', .14, .62), ('6_chess.jpg', '(f) Chess pieces', .14, .66),
           ('7_rags.jpg', '(g) Cloths and tissues', .10, .76)]
 W, H, GAP, LAB = 1000, 420, 40, 70

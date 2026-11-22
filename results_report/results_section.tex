@@ -35,17 +35,15 @@ $-0.246$ on GTE-Floor
 
 Adding depth to RGB changes object recovery little. Relative to RGB,
 RGB-D gives $-0.003$ pixel IoU and $+0.013$ object recall on ISOD.
-On GTE-Floor, pixel IoU changes by $+0.068$ (95\% confidence interval:
-0.030 to 0.104). Object recall changes by $+0.014$ (95\% confidence
-interval: $-0.019$ to 0.050). False regions change by $-0.81$ per frame. The seed
-standard deviation of GTE-Floor pixel IoU (0.075--0.088) is as large as
-the gain.
+On GTE-Floor, pixel IoU changes by $+0.053$ (95\% confidence interval:
+0.012 to 0.089). Object recall changes by $+0.014$ (95\% confidence
+interval: $-0.019$ to 0.050). False regions change by $-0.32$ per frame. The seed standard deviation
+of GTE-Floor pixel IoU (0.084--0.090) is larger than the gain.
 
 On GTE-Floor, removing depth at test time changes object recall by
 $-0.565$. Replacing it with depth from another recording at the same
 camera height, background and distance gives $-0.002$ object recall.
-Object recovery is therefore insensitive to precise object-depth
-alignment in this test.
+Object recovery is therefore insensitive to precise object-depth alignment in this test (Fig.~\ref{fig:findings}a).
 
 RGB and RGB-D recall falls with distance; objects occupying few pixels
 are hard for all three inputs
@@ -63,31 +61,34 @@ poster.
 
 \input{object_set_table.tex}
 
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/depth_iou_findings.pdf}
+\caption{GTE-Floor. (a) Object recall of reference-trained ESANet RGB-D given its own depth, another recording's depth, or no depth (three-seed means and standard deviations). (b) Pixel IoU against object recall for each method; circles: reference labels, squares: SAM~3 labels.}
+\label{fig:findings}
+\end{figure}
+
 \subsection{Automatic labels}
 
-SAM~3 automatically labels the 1,400 training RGB images using three
-fixed prompts. On ISOD, replacing reference labels changes object recall
+SAM~3 automatically labels the 1,400 training RGB images using three fixed prompts. These labels match the reference masks at pixel IoU 0.60 on the 300 validation frames and 0.73 on the 300 test frames (Appendix~\ref{app:teacher}). On ISOD, replacing reference labels changes object recall
 by at most 0.02 across all models; pixel IoU changes by $-0.04$ to $+0.02$.
 On GTE-Floor, object recall rises for ESANet RGB ($+0.153$; 95\%
 confidence interval: 0.094 to 0.217), RGB-D ($+0.110$; 95\% confidence
 interval: 0.057 to 0.165) and boxes ($+0.045$; 95\% confidence interval:
-0.009 to 0.084). YOLOv8n-seg gives $+0.127$ pixel IoU
-and $+0.062$ object recall; U-Net gives $+0.072$ pixel IoU and $+0.008$
-object recall. Component F1 changes by $-0.008$ for YOLOv8n-seg and
-$-0.071$ for ESANet RGB-D.
+0.009 to 0.084). YOLOv8n-seg gives $+0.133$ pixel IoU
+and $+0.062$ object recall; U-Net gives $+0.092$ pixel IoU and $+0.008$
+object recall. Pixel IoU also rises for ESANet RGB ($+0.077$) and RGB-D
+($+0.058$). Component F1 changes by $+0.040$ for YOLOv8n-seg and
+$-0.006$ for ESANet RGB-D.
 
 Training on SAM labels gives more false regions per GTE-Floor frame:
-$+2.77$ for ESANet RGB and $+3.19$ for ESANet RGB-D.
-These counts include detections of unannotated objects, such as the tape
-measure and items at the wall.
-Detecting these real objects is useful for obstacle avoidance, although
-the evaluation counts them as false regions.
+$+0.68$ for ESANet RGB and $+0.83$ for ESANet RGB-D.
+
 
 Using SAM~3 directly gives the highest component F1 on both datasets
-(0.829 and 0.673) and GTE-Floor object recall 0.945.
-Compared with direct SAM~3, SAM-trained YOLOv8n-seg gives $+0.159$
-pixel IoU but $-0.283$ object recall on GTE-Floor. A higher pixel IoU
-can therefore hide more missed obstacles.
+(0.829 and 0.799) and GTE-Floor object recall 0.945.
+Compared with direct SAM~3, SAM-trained YOLOv8n-seg gives $+0.056$ pixel IoU but $-0.283$ object recall on GTE-Floor. A higher pixel IoU can therefore hide more missed obstacles (Fig.~\ref{fig:findings}b).
 
 
 \subsection{Masks, boxes and cost}
@@ -95,7 +96,7 @@ can therefore hide more missed obstacles.
 Box detection gives coarser obstacle regions. Relative to ESANet RGB-D,
 reference-trained YOLOv8n boxes give $-0.061$ object recall on ISOD and
 $+0.032$ on GTE-Floor. Filled boxes also cover the floor around each
-object, lowering pixel IoU ($-0.210$ on ISOD; $-0.332$ on GTE-Floor).
+object, lowering pixel IoU ($-0.210$ on ISOD; $-0.336$ on GTE-Floor).
 YOLOv8n-seg has
 the highest component F1 of the trained models on both datasets.
 
@@ -105,22 +106,27 @@ YOLOv8n boxes
 
 \section{Conclusion and Future Work}\label{sec:conclusion}
 
-Depth added little to object recovery. RGB-D produced tighter masks
-on GTE-Floor, while recovery barely changed when its depth input came
-from another matched scene.
-Depth alone detected raised objects and missed flat ones. RGB-only SAM~3
-labels preserve similar ISOD object recovery and improve GTE-Floor
-recovery for several models, without a manually corrected mask for every
-training image. SAM~3 used directly gives the highest component F1,
-at 392 times the CPU latency of YOLOv8n.
+Depth does not help these models find more low-lying obstacles on
+average. Adding depth to RGB changed object recall by about $+0.01$ on
+both datasets, and giving the RGB-D model another scene's depth left its
+recall unchanged, so the fused model relies mainly on color. Depth helps
+in specific cases: raised objects with the same color as the
+background, such as the crumpled white tissue on the white poster, which
+depth found in all 15 observations and RGB in none. Depth alone misses
+flat objects and finds 0.25--0.47 fewer objects than RGB.
 
-The depth test compares three versions of one network, and every result
-is checked on a second dataset recorded with another camera in another
-room. The main limits are that GTE-Floor is a single room with seven
-object sets, that we evaluate images rather than a driving robot, and
-that object heights were not measured, so we cannot say how tall an
-object must be before depth helps.
+Automatic SAM~3 labels can replace hand-corrected training labels for
+this task. Models trained on them, without any human annotation of the
+1,400 training images, found as many objects on ISOD (within 0.02) and
+up to 0.15 more on GTE-Floor, with equal or higher GTE-Floor pixel IoU
+for every RGB model.
 
-Next steps are measured object heights, tests on the driving robot,
-ignore regions for props and training that keeps more of SAM~3's
-precision.
+These results come from one test room with seven object sets and are
+measured on images, not on a driving robot; object heights were not
+measured. Most reference masks were made semi-automatically from SAM
+proposals and only partly checked by hand. Their style also affects pixel IoU: ISOD's original annotations fill some
+cable loops, so precise masks can lower the score. GTE-Floor scores
+ignore everything outside the area where objects were placed, including
+real false alarms there. Future work should measure object heights to find how tall an
+object must be before depth helps, and test the detectors on the robot
+in more rooms.

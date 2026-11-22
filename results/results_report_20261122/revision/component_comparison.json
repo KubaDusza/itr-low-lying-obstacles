@@ -12,8 +12,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6305343511450382,
       "component_recall": 0.47404580152671755,
-      "false_components_per_frame": 2.94375,
-      "component_mean_f1": 0.3930198488523969
+      "false_components_per_frame": 0.9,
+      "component_mean_f1": 0.5088043305489266
     },
     "esanet_full_rgb_reference_s1": {
       "family": "ESANet RGB",
@@ -22,8 +22,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6229007633587786,
       "component_recall": 0.4404580152671756,
-      "false_components_per_frame": 3.559375,
-      "component_mean_f1": 0.35000580157862204
+      "false_components_per_frame": 1.190625,
+      "component_mean_f1": 0.4669323739467117
     },
     "esanet_full_rgb_reference_s2": {
       "family": "ESANet RGB",
@@ -32,8 +32,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6320610687022901,
       "component_recall": 0.44732824427480916,
-      "false_components_per_frame": 4.459375,
-      "component_mean_f1": 0.3262877885392241
+      "false_components_per_frame": 1.278125,
+      "component_mean_f1": 0.4709339795533673
     },
     "rgb_sam_v2_s0_recovery_glaurung": {
       "family": "ESANet RGB",
@@ -41,9 +41,9 @@
       "seed": 0,
       "output": "obstacle mask",
       "object_recall": 0.8404580152671756,
-      "component_recall": 0.6083969465648855,
-      "false_components_per_frame": 7.75,
-      "component_mean_f1": 0.3226878291643243
+      "component_recall": 0.6114503816793894,
+      "false_components_per_frame": 2.2,
+      "component_mean_f1": 0.5250626445523235
     },
     "rgb_sam_v2_s1": {
       "family": "ESANet RGB",
@@ -52,8 +52,8 @@
       "output": "obstacle mask",
       "object_recall": 0.7213740458015268,
       "component_recall": 0.6022900763358778,
-      "false_components_per_frame": 5.134375,
-      "component_mean_f1": 0.3751463363392784
+      "false_components_per_frame": 1.40625,
+      "component_mean_f1": 0.5488581706343104
     },
     "rgb_sam_v2_s2": {
       "family": "ESANet RGB",
@@ -61,9 +61,9 @@
       "seed": 2,
       "output": "obstacle mask",
       "object_recall": 0.7824427480916031,
-      "component_recall": 0.5992366412213741,
-      "false_components_per_frame": 6.390625,
-      "component_mean_f1": 0.34068788201839145
+      "component_recall": 0.6030534351145038,
+      "false_components_per_frame": 1.809375,
+      "component_mean_f1": 0.5274585032025411
     },
     "esanet_full_depth_reference_s0": {
       "family": "ESANet D",
@@ -71,9 +71,9 @@
       "seed": 0,
       "output": "obstacle mask",
       "object_recall": 0.3893129770992366,
-      "component_recall": 0.08702290076335878,
-      "false_components_per_frame": 7.496875,
-      "component_mean_f1": 0.06563779005586473
+      "component_recall": 0.08778625954198473,
+      "false_components_per_frame": 3.553125,
+      "component_mean_f1": 0.10136044504643033
     },
     "esanet_full_depth_reference_s1": {
       "family": "ESANet D",
@@ -82,8 +82,8 @@
       "output": "obstacle mask",
       "object_recall": 0.3893129770992366,
       "component_recall": 0.11068702290076336,
-      "false_components_per_frame": 9.79375,
-      "component_mean_f1": 0.06329558692696759
+      "false_components_per_frame": 4.203125,
+      "component_mean_f1": 0.10665027510383308
     },
     "esanet_full_depth_reference_s2": {
       "family": "ESANet D",
@@ -91,9 +91,9 @@
       "seed": 2,
       "output": "obstacle mask",
       "object_recall": 0.36946564885496186,
-      "component_recall": 0.09770992366412214,
-      "false_components_per_frame": 7.41875,
-      "component_mean_f1": 0.07282112432272086
+      "component_recall": 0.0984732824427481,
+      "false_components_per_frame": 3.434375,
+      "component_mean_f1": 0.11193334034186796
     },
     "depth_sam_v2_s0": {
       "family": "ESANet D",
@@ -101,9 +101,9 @@
       "seed": 0,
       "output": "obstacle mask",
       "object_recall": 0.3709923664122137,
-      "component_recall": 0.11145038167938931,
-      "false_components_per_frame": 10.290625,
-      "component_mean_f1": 0.061016432010664284
+      "component_recall": 0.11297709923664122,
+      "false_components_per_frame": 3.94375,
+      "component_mean_f1": 0.10938336278784852
     },
     "depth_sam_v2_s1": {
       "family": "ESANet D",
@@ -112,8 +112,8 @@
       "output": "obstacle mask",
       "object_recall": 0.33969465648854963,
       "component_recall": 0.10534351145038168,
-      "false_components_per_frame": 7.465625,
-      "component_mean_f1": 0.07188120489658827
+      "false_components_per_frame": 3.15,
+      "component_mean_f1": 0.11482586856241422
     },
     "depth_sam_v2_s2": {
       "family": "ESANet D",
@@ -121,9 +121,9 @@
       "seed": 2,
       "output": "obstacle mask",
       "object_recall": 0.3793893129770992,
-      "component_recall": 0.07480916030534351,
-      "false_components_per_frame": 8.709375,
-      "component_mean_f1": 0.048037694837644467
+      "component_recall": 0.07557251908396946,
+      "false_components_per_frame": 3.50625,
+      "component_mean_f1": 0.0824479663748887
     },
     "rgbd_reference210_s0": {
       "family": "ESANet RGB-D",
@@ -132,8 +132,8 @@
       "output": "obstacle mask",
       "object_recall": 0.5717557251908397,
       "component_recall": 0.4541984732824427,
-      "false_components_per_frame": 3.428125,
-      "component_mean_f1": 0.37474410005576614
+      "false_components_per_frame": 0.853125,
+      "component_mean_f1": 0.5155357812174145
     },
     "rgbd_reference210_s1": {
       "family": "ESANet RGB-D",
@@ -142,8 +142,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6748091603053435,
       "component_recall": 0.5351145038167939,
-      "false_components_per_frame": 2.875,
-      "component_mean_f1": 0.43651268861605763
+      "false_components_per_frame": 0.775,
+      "component_mean_f1": 0.5651881051923193
     },
     "rgbd_reference210_s2": {
       "family": "ESANet RGB-D",
@@ -152,8 +152,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6816793893129771,
       "component_recall": 0.5312977099236641,
-      "false_components_per_frame": 2.23125,
-      "component_mean_f1": 0.4716541765328831
+      "false_components_per_frame": 0.771875,
+      "component_mean_f1": 0.56826781241057
     },
     "rgbd_sam210_s0": {
       "family": "ESANet RGB-D",
@@ -162,8 +162,8 @@
       "output": "obstacle mask",
       "object_recall": 0.7137404580152672,
       "component_recall": 0.5885496183206107,
-      "false_components_per_frame": 6.490625,
-      "component_mean_f1": 0.33620440506503785
+      "false_components_per_frame": 1.50625,
+      "component_mean_f1": 0.5435372573596624
     },
     "rgbd_sam210_s1": {
       "family": "ESANet RGB-D",
@@ -172,8 +172,8 @@
       "output": "obstacle mask",
       "object_recall": 0.7755725190839695,
       "component_recall": 0.6160305343511451,
-      "false_components_per_frame": 6.4875,
-      "component_mean_f1": 0.34274558174477093
+      "false_components_per_frame": 1.675,
+      "component_mean_f1": 0.5399897468248804
     },
     "rgbd_sam210_s2": {
       "family": "ESANet RGB-D",
@@ -182,8 +182,8 @@
       "output": "obstacle mask",
       "object_recall": 0.7702290076335878,
       "component_recall": 0.6152671755725191,
-      "false_components_per_frame": 5.115625,
-      "component_mean_f1": 0.3899701018523756
+      "false_components_per_frame": 1.721875,
+      "component_mean_f1": 0.5473080537419729
     },
     "unet_logged_reference_s0": {
       "family": "U-Net RGB",
@@ -192,8 +192,8 @@
       "output": "obstacle mask",
       "object_recall": 0.40458015267175573,
       "component_recall": 0.3366412213740458,
-      "false_components_per_frame": 2.334375,
-      "component_mean_f1": 0.3538370795660427
+      "false_components_per_frame": 0.740625,
+      "component_mean_f1": 0.4440794312657253
     },
     "unet_logged_reference_s1": {
       "family": "U-Net RGB",
@@ -202,8 +202,8 @@
       "output": "obstacle mask",
       "object_recall": 0.4725190839694656,
       "component_recall": 0.3977099236641221,
-      "false_components_per_frame": 2.4,
-      "component_mean_f1": 0.3953626526155532
+      "false_components_per_frame": 0.65625,
+      "component_mean_f1": 0.5021933549146635
     },
     "unet_logged_reference_s2": {
       "family": "U-Net RGB",
@@ -212,8 +212,8 @@
       "output": "obstacle mask",
       "object_recall": 0.5137404580152671,
       "component_recall": 0.42442748091603055,
-      "false_components_per_frame": 2.4625,
-      "component_mean_f1": 0.4158675195172998
+      "false_components_per_frame": 0.6875,
+      "component_mean_f1": 0.5280703876174132
     },
     "yoloseg_e60_reference_s0": {
       "family": "YOLOv8n-seg RGB",
@@ -222,8 +222,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6045801526717557,
       "component_recall": 0.47862595419847326,
-      "false_components_per_frame": 0.9125,
-      "component_mean_f1": 0.5391586612235111
+      "false_components_per_frame": 0.6,
+      "component_mean_f1": 0.5659714981758872
     },
     "yoloseg_e60_reference_s1": {
       "family": "YOLOv8n-seg RGB",
@@ -232,8 +232,8 @@
       "output": "obstacle mask",
       "object_recall": 0.5900763358778626,
       "component_recall": 0.4763358778625954,
-      "false_components_per_frame": 0.878125,
-      "component_mean_f1": 0.5270001982822192
+      "false_components_per_frame": 0.4,
+      "component_mean_f1": 0.5665176326256287
     },
     "yoloseg_e60_reference_s2": {
       "family": "YOLOv8n-seg RGB",
@@ -242,8 +242,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6045801526717557,
       "component_recall": 0.467175572519084,
-      "false_components_per_frame": 1.09375,
-      "component_mean_f1": 0.5003902515618485
+      "false_components_per_frame": 0.6625,
+      "component_mean_f1": 0.5345257872968113
     },
     "unet_logged_sam_s0": {
       "family": "U-Net RGB",
@@ -252,8 +252,8 @@
       "output": "obstacle mask",
       "object_recall": 0.49389312977099237,
       "component_recall": 0.4587786259541985,
-      "false_components_per_frame": 4.1625,
-      "component_mean_f1": 0.34383188391440817
+      "false_components_per_frame": 0.7125,
+      "component_mean_f1": 0.5200319958329913
     },
     "unet_logged_sam_s1": {
       "family": "U-Net RGB",
@@ -262,8 +262,8 @@
       "output": "obstacle mask",
       "object_recall": 0.5381679389312977,
       "component_recall": 0.5038167938931297,
-      "false_components_per_frame": 3.3,
-      "component_mean_f1": 0.41338552247455085
+      "false_components_per_frame": 0.659375,
+      "component_mean_f1": 0.5717517185153888
     },
     "unet_logged_sam_s2": {
       "family": "U-Net RGB",
@@ -272,8 +272,8 @@
       "output": "obstacle mask",
       "object_recall": 0.383206106870229,
       "component_recall": 0.3511450381679389,
-      "false_components_per_frame": 2.959375,
-      "component_mean_f1": 0.31347642330556574
+      "false_components_per_frame": 0.58125,
+      "component_mean_f1": 0.43366795490205073
     },
     "yoloseg_e60_sam_s0": {
       "family": "YOLOv8n-seg RGB",
@@ -282,8 +282,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6748091603053435,
       "component_recall": 0.5580152671755725,
-      "false_components_per_frame": 1.996875,
-      "component_mean_f1": 0.5254754330303775
+      "false_components_per_frame": 1.115625,
+      "component_mean_f1": 0.5879558595833188
     },
     "yoloseg_e60_sam_s1": {
       "family": "YOLOv8n-seg RGB",
@@ -292,8 +292,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6633587786259542,
       "component_recall": 0.5755725190839694,
-      "false_components_per_frame": 3.03125,
-      "component_mean_f1": 0.4705610023772558
+      "false_components_per_frame": 1.08125,
+      "component_mean_f1": 0.5935124587073471
     },
     "yoloseg_e60_sam_s2": {
       "family": "YOLOv8n-seg RGB",
@@ -302,8 +302,8 @@
       "output": "obstacle mask",
       "object_recall": 0.6465648854961832,
       "component_recall": 0.5465648854961832,
-      "false_components_per_frame": 1.53125,
-      "component_mean_f1": 0.5457799073127316
+      "false_components_per_frame": 0.765625,
+      "component_mean_f1": 0.6055787665758146
     },
     "sam_three_prompt_v2": {
       "family": "SAM 3 direct",
@@ -312,8 +312,8 @@
       "output": "obstacle mask",
       "object_recall": 0.9450381679389313,
       "component_recall": 0.8404580152671756,
-      "false_components_per_frame": 2.540625,
-      "component_mean_f1": 0.67342206899135
+      "false_components_per_frame": 0.96875,
+      "component_mean_f1": 0.7990161971990436
     },
     "floor_plane": {
       "family": "Floor plane D",
@@ -321,75 +321,75 @@
       "seed": null,
       "output": "obstacle mask",
       "object_recall": 0.6946564885496184,
-      "component_recall": 0.05725190839694656,
-      "false_components_per_frame": 344.015625,
-      "component_mean_f1": 0.0016268984454044732
+      "component_recall": 0.061068702290076333,
+      "false_components_per_frame": 62.428125,
+      "component_mean_f1": 0.008959538893357875
     },
     "yolov8n_detect_reference_e60_s0": {
       "family": "YOLOv8n RGB",
       "source": "reference",
       "seed": 0,
       "output": "union of native boxes",
-      "pixel_iou": 0.22432171575763882,
+      "pixel_iou": 0.23088318037335565,
       "object_recall": 0.6229007633587786,
       "component_recall": 0.34427480916030534,
-      "false_components_per_frame": 1.253125,
-      "component_mean_f1": 0.3753632190404392
+      "false_components_per_frame": 0.84375,
+      "component_mean_f1": 0.39938833993670103
     },
     "yolov8n_detect_reference_e60_s1": {
       "family": "YOLOv8n RGB",
       "source": "reference",
       "seed": 1,
       "output": "union of native boxes",
-      "pixel_iou": 0.21274829426405326,
+      "pixel_iou": 0.23110901514884308,
       "object_recall": 0.683969465648855,
       "component_recall": 0.3183206106870229,
-      "false_components_per_frame": 1.334375,
-      "component_mean_f1": 0.3586972649747127
+      "false_components_per_frame": 1.25625,
+      "component_mean_f1": 0.3628948283756555
     },
     "yolov8n_detect_reference_e60_s2": {
       "family": "YOLOv8n RGB",
       "source": "reference",
       "seed": 2,
       "output": "union of native boxes",
-      "pixel_iou": 0.2263686540338065,
+      "pixel_iou": 0.25018476064723844,
       "object_recall": 0.7183206106870229,
       "component_recall": 0.3709923664122137,
-      "false_components_per_frame": 1.290625,
-      "component_mean_f1": 0.4055496091684608
+      "false_components_per_frame": 1.175,
+      "component_mean_f1": 0.4124217166857379
     },
     "yolov8n_detect_automatic_e60_s0": {
       "family": "YOLOv8n RGB",
       "source": "automatic",
       "seed": 0,
       "output": "union of native boxes",
-      "pixel_iou": 0.2624798181624075,
+      "pixel_iou": 0.2656216796338183,
       "object_recall": 0.7198473282442748,
       "component_recall": 0.3732824427480916,
-      "false_components_per_frame": 1.621875,
-      "component_mean_f1": 0.38405174591676317
+      "false_components_per_frame": 1.16875,
+      "component_mean_f1": 0.4094761929831734
     },
     "yolov8n_detect_automatic_e60_s1": {
       "family": "YOLOv8n RGB",
       "source": "automatic",
       "seed": 1,
       "output": "union of native boxes",
-      "pixel_iou": 0.263925475885147,
+      "pixel_iou": 0.27076578152708713,
       "object_recall": 0.7145038167938931,
       "component_recall": 0.3786259541984733,
-      "false_components_per_frame": 1.528125,
-      "component_mean_f1": 0.39828014729778083
+      "false_components_per_frame": 1.140625,
+      "component_mean_f1": 0.42081759772165356
     },
     "yolov8n_detect_automatic_e60_s2": {
       "family": "YOLOv8n RGB",
       "source": "automatic",
       "seed": 2,
       "output": "union of native boxes",
-      "pixel_iou": 0.1827687713934345,
+      "pixel_iou": 0.23935799587210724,
       "object_recall": 0.7251908396946565,
       "component_recall": 0.38625954198473283,
-      "false_components_per_frame": 1.365625,
-      "component_mean_f1": 0.3964788190693595
+      "false_components_per_frame": 1.090625,
+      "component_mean_f1": 0.4124526422749895
     }
   }
 }

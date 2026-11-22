@@ -63,7 +63,15 @@ def main():
     sam_base_names=[f'unet_logged_sam_s{s}' for s in range(3)]+[f'yoloseg_e60_sam_s{s}' for s in range(3)]
     updated_sam_base=all((extended/'runs'/n/'VERIFIED').exists() for n in sam_base_names)
     if updated_sam_base:extra_runs += [(n,extended/'runs'/n) for n in sam_base_names]
-    for new_name,new_dir in extra_runs:
+    AREA=ROOT/'results/gte_test_area_20261122'
+    area=lambda rec:raster(AREA/f'{rec}.png')>0
+    report_models=[f'esanet_full_{m}_reference_s{s}' for m in ('rgb','depth') for s in range(3)]+[f'rgbd_{k}210_s{s}' for k in ('reference','sam') for s in range(3)]+\
+        [NAME,'rgb_sam_v2_s1','rgb_sam_v2_s2']+[f'depth_sam_v2_s{s}' for s in range(3)]+['sam_three_prompt_v2','floor_plane']+\
+        [f'rgbd_reference210_s{s}__{v}' for s in range(3) for v in ('normal','missing_raw_depth','permuted_depth')]
+    pred_root={m:ROOT/sources[m]['predictions'] for m in report_models if m in sources}
+    for n,d in extra_runs:pred_root[n]=d/'gte'
+    frames=[r for r in frames if r['model'] not in pred_root];objects=[r for r in objects if r['model'] not in pred_root]
+    for new_name,pred_dir in pred_root.items():
         newframes=[];newobjects=[];evaluations=[];full=defaultdict(int)
         for entry in manifest['frames']:
             rec=entry['recording'];frame=entry['frame'];gt=raster(ROOT/'data/OWN_manual'/f'{rec}_{frame}.png')>0
@@ -71,11 +79,11 @@ def main():
             attrs={r['id']:r for r in entry['objects']}
             for attr in attrs.values():
                 if attr['unit']=='uncertain_reference_fragment':ignore|=ids==attr['id']
-            ids[ignore]=0;pred=raster(new_dir/'gte'/rec/f'{frame}.png')>0
+            ids[ignore]=0;roi=area(rec);gt=gt&roi;pred=(raster(pred_dir/rec/f'{frame}.png')>0)&roi
             assert pred.shape==ids.shape
             counts=dict(inter=int((gt&pred).sum()),union=int((gt|pred).sum()),pred=int(pred.sum()),gt=int(gt.sum()))
             for k,v in counts.items():full[k]+=v
-            result=evaluate(ids,pred,ignore=ignore);op=result['operating_points']['50'];parts=rec.split('_')
+            result=evaluate(ids,pred,valid=roi,ignore=ignore);op=result['operating_points']['50'];parts=rec.split('_')
             newframes.append(dict(model=new_name,recording=rec,frame=frame,camera_height_cm=int(parts[0][1:]),background=parts[1],object_set=parts[2],
                 nominal_distance_m='' if parts[2]=='empty' else int(parts[-1])/100,empty_reference=not gt.any(),**{f'pixel_{k}':v for k,v in counts.items()},
                 pixel_iou=counts['inter']/counts['union'] if counts['union'] else '',tp50=op['tp'],fn50=op['fn'],fp50=op['fp'],localization_recall50=op['recall'],component_f1_50=op['f1'],prediction_components=len(result['prediction_components'])))
@@ -83,7 +91,7 @@ def main():
                 attr=attrs[obj['id']];newobjects.append(dict(model=new_name,recording=rec,frame=frame,id=obj['id'],parent_item_id=attr['parent_item_id'],unit=attr['unit'],
                     **{k:obj[k] for k in ['area_pixels','covered_pixels','coverage','adjusted_iou']},localized50=obj['adjusted_iou']>=.5))
             result.pop('reference_objects');result.pop('prediction_components');evaluations.append(result)
-        sources[new_name]=dict(predictions=str((new_dir/'gte').relative_to(ROOT)),frames=320,pooled=aggregate(evaluations),legacy_full_frame_pixel=dict(full,
+        sources[new_name]=dict(predictions=str(pred_dir.relative_to(ROOT)),frames=320,scoring_domain='GTE test area',pooled=aggregate(evaluations),legacy_full_frame_pixel=dict(full,
             iou=full['inter']/full['union'],precision=full['inter']/full['pred'],recall=full['inter']/full['gt']))
         frames+=newframes;objects+=newobjects
     csvwrite(OUT/'frames.csv',frames);csvwrite(OUT/'objects.csv',objects)
@@ -147,7 +155,7 @@ def main():
                 for box,conf in zip(pred['boxes_xyxy'],pred['scores']):
                     if conf<.25:continue
                     x0,y0,x1,y1=box;x0=max(0,int(np.floor(x0)));y0=max(0,int(np.floor(y0)));x1=min(w,int(np.ceil(x1)));y1=min(h,int(np.ceil(y1)));binary[y0:y1,x0:x1]=True
-                result=evaluate(ids,binary,ignore=ignore)
+                binary&=area(r['recording']);result=evaluate(ids,binary,valid=area(r['recording']),ignore=ignore)
                 for obj in result['reference_objects']:coverage.append(obj['coverage']>=.5)
                 native_frames.append(dict(model=model,source=source,seed=seed,recording=r['recording'],frame=r['frame'],
                     covered=sum(obj['coverage']>=.5 for obj in result['reference_objects']),references=len(result['reference_objects']),

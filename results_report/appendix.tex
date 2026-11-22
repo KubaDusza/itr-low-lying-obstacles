@@ -98,7 +98,7 @@ time model forward passes only: float32, batch one, 640$\times$448 inputs, 30 wa
 
 Object recall counts an object when predictions together cover at least
 half its pixels. Component F1 uses SegmentMeIfYouCan's adjusted overlap
-and precision~\cite{chan2021segment}: splits and merges are allowed, but
+and precision~\cite{chan2021segmentmeifyoucan}: splits and merges are allowed, but
 background between objects lowers precision. We average its 11
 thresholds from 0.25 to 0.75; false regions have precision below 0.5.
 Boxes above confidence 0.25 are filled and united for this comparison.

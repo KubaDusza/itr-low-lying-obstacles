@@ -298,13 +298,16 @@ simple.
 
 \subsection{Evaluation}\label{evaluation}
 
-We test frozen models on the 300 ISOD test frames and the 320 GTE-Floor
-frames. Pixel IoU measures how well predicted masks match the reference.
+We test frozen models on the 300 ISOD test frames and the 320 GTE-Floor frames. On GTE-Floor we score only the area where the objects were placed: a box
+around each recording's objects with a 15-pixel margin. This removes
+predictions on recording props, such as the tape measure, the bin at the
+wall and the rest of the poster, and also any false alarms elsewhere on
+the floor. Pixel IoU measures how well predicted masks match the reference.
 Object recall is the share of annotated objects at least half covered by
 predictions; several small predictions can together cover one object.
 Because one large blob can also cover many objects, we count false
 regions, predicted regions lying mostly outside any object, and report
-component F1 from the SegmentMeIfYouCan benchmark~\cite{chan2021segment},
+component F1 from the SegmentMeIfYouCan benchmark~\cite{chan2021segmentmeifyoucan},
 which combines found objects and false regions in one score. Boxes are
 filled in before scoring; Appendix~\ref{app:evaluation} gives details and
 standard box AP. Results are means of three seeds; 95\% confidence

@@ -416,7 +416,7 @@ if __name__ == "__main__":
 def depth_and_iou_figure():
     """(a) GTE-Floor object recall of RGB-D with own, mismatched or no depth; (b) pixel IoU vs object recall."""
     g = NUM['gte']
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.45, 1.75), gridspec_kw=dict(width_ratios=[1, 1.35]))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.45, 2.25), gridspec_kw=dict(width_ratios=[1, 1.35]))
     arms = [('Own\ndepth', 'RGB-D / ref, normal (same job)'), ('Other scene\'s\ndepth', 'RGB-D / ref, depth from other recording'),
             ('No\ndepth', 'RGB-D / ref, depth removed')]
     for x, (lab, k) in enumerate(arms):
@@ -426,20 +426,23 @@ def depth_and_iou_figure():
         a.text(x, d['mean'] + d['sd'] + .04, f"{d['mean']:.2f}", ha='center', fontsize=6)
     a.set_xticks(range(3)); a.set_xticklabels([l for l, _ in arms], fontsize=5.6)
     a.set_ylim(0, 1); a.set_ylabel('Object recall', fontsize=6.5); a.set_title('(a) RGB-D depth input', fontsize=6.8)
-    pts = [('ESANet RGB / ref', 'RGB', COLORS['rgb'], 'o'), ('ESANet D / ref', 'D', COLORS['depth'], 'o'), ('ESANet RGB-D / ref', 'RGB-D', COLORS['rgbd'], 'o'),
-           ('ESANet RGB / SAM', None, COLORS['rgb'], 's'), ('ESANet D / SAM', None, COLORS['depth'], 's'), ('ESANet RGB-D / SAM', None, COLORS['rgbd'], 's'),
-           ('U-Net / ref', 'U-Net', '#6a3d9a', 'o'), ('U-Net / SAM', None, '#6a3d9a', 's'),
-           ('YOLOv8n-seg / ref', 'YOLOv8n-seg', '#33a02c', 'o'), ('YOLOv8n-seg / SAM', None, '#33a02c', 's'),
-           ('SAM 3 direct', 'SAM 3 direct', 'k', '*'), ('Floor plane', 'Floor plane', '#b15928', 'D')]
-    for k, lab, c, m in pts:
-        x, y = g[k]['pixel_iou']['mean'], g[k]['object_recall']['mean']
-        b.scatter(x, y, color=c, marker=m, s=18 if m != '*' else 40, zorder=3, edgecolor='white', linewidth=.3)
-        off = {'RGB': (-14, 4), 'RGB-D': (4, -8), 'YOLOv8n-seg': (-38, -9), 'U-Net': (4, 2), 'D': (4, 2)}.get(lab, (3, 2))
-        if lab:
-            b.annotate(lab, (x, y), xytext=off, textcoords='offset points', fontsize=5.2)
-    b.set_xlim(0, .7); b.set_ylim(0, 1); b.set_xlabel('Pixel IoU', fontsize=6.5); b.set_title('(b) Mask overlap vs. objects found', fontsize=6.8)
+    from matplotlib.lines import Line2D
+    fam = {'ESANet RGB': COLORS['rgb'], 'ESANet D': COLORS['depth'], 'ESANet RGB-D': COLORS['rgbd'], 'U-Net': '#6a3d9a',
+           'YOLOv8n-seg': '#33a02c', 'SAM 3 direct': 'k', 'Floor plane (D)': '#b15928'}
+    pts = [('ESANet RGB / ref', 'ESANet RGB', 'o'), ('ESANet D / ref', 'ESANet D', 'o'), ('ESANet RGB-D / ref', 'ESANet RGB-D', 'o'),
+           ('ESANet RGB / SAM', 'ESANet RGB', 's'), ('ESANet D / SAM', 'ESANet D', 's'), ('ESANet RGB-D / SAM', 'ESANet RGB-D', 's'),
+           ('U-Net / ref', 'U-Net', 'o'), ('U-Net / SAM', 'U-Net', 's'), ('YOLOv8n-seg / ref', 'YOLOv8n-seg', 'o'),
+           ('YOLOv8n-seg / SAM', 'YOLOv8n-seg', 's'), ('SAM 3 direct', 'SAM 3 direct', '*'), ('Floor plane', 'Floor plane (D)', 'D')]
+    for k, f, m in pts:
+        b.scatter(g[k]['pixel_iou']['mean'], g[k]['object_recall']['mean'], color=fam[f], marker=m, s=18 if m != '*' else 40,
+                  zorder=3, edgecolor='white', linewidth=.3)
+    b.set_xlim(0, .7); b.set_ylim(0, 1); b.set_xlabel('Pixel IoU', fontsize=6.5); b.set_ylabel('Object recall', fontsize=6.5)
+    b.set_title('(b) Mask overlap vs. objects found', fontsize=6.8)
     for ax in (a, b):
         ax.tick_params(labelsize=5.6); ax.grid(axis='y', color='.88', lw=.4); ax.spines[['top', 'right']].set_visible(False)
-    b.scatter([], [], color='.4', marker='o', s=12, label='reference labels'); b.scatter([], [], color='.4', marker='s', s=12, label='SAM 3 labels')
-    b.legend(fontsize=5, frameon=False, loc='lower right', handletextpad=.2)
-    fig.tight_layout(pad=.3, w_pad=.8); save(fig, 'depth_iou_findings')
+    colour = [Line2D([], [], ls='', marker='*' if f == 'SAM 3 direct' else ('D' if f.startswith('Floor') else 'o'), color=c, ms=4, label=f) for f, c in fam.items()]
+    shape = [Line2D([], [], ls='', marker='o', mfc='none', mec='k', mew=.6, ms=4, label='circle: reference labels'),
+             Line2D([], [], ls='', marker='s', mfc='none', mec='k', mew=.6, ms=4, label='square: SAM 3 labels')]
+    fig.legend(handles=colour + shape, loc='lower center', ncol=3, fontsize=5, frameon=False, handletextpad=.2, columnspacing=.8,
+               bbox_to_anchor=(.5, 0))
+    fig.tight_layout(pad=.3, w_pad=.8, rect=(0, .2, 1, 1)); save(fig, 'depth_iou_findings')

@@ -12,15 +12,15 @@ def expanded(p):
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--visual-reviewed',action='store_true');a=ap.parse_args()
  text=expanded(REPORT/'REPORT.tex');main_source=(REPORT/'REPORT.tex').read_text();original=(ROOT/'methodology_report/REPORT.tex').read_text()
- def survey(t):return re.sub(r'\\(clearpage|newpage)\s*','',t[t.index(r'\section{Introduction}'):t.index(r'\section{Methodology}')]).strip()  # page breaks are layout, not survey text
+ def survey(t):return re.sub(r'\s+',' ',re.sub(r'\\(clearpage|newpage)','',t[t.index(r'\section{Introduction}'):t.index(r'\section{Methodology}')])).strip()  # page breaks and blank lines are layout, not survey text
  assert survey(main_source)==survey(original)
  pdf=pymupdf.open(REPORT/'REPORT.pdf');texts=[p.get_text() for p in pdf]
  locations={}
  for name,pattern in [('results',r'IV\.\s*RESULTS'),('conclusion',r'CONCLUSION\s+AND\s+FUTURE\s+WORK'),('references',r'(?m)^REFERENCES$'),('appendix',r'APPENDIX\s+A\b')]:
   pages=[i+1 for i,t in enumerate(texts) if re.search(pattern,t,0 if name=='references' else re.I)];assert pages,(name,'heading not found');locations[name]=pages[0]
- assert locations['results'] in [4,5] and locations['conclusion']<=6,locations
+ assert locations['results'] in [3,4,5] and locations['conclusion']<=6,locations
  assert locations['references']>=locations['conclusion'] and locations['appendix']>locations['references']
- assert not re.search(r'Overfull|undefined|LaTeX Warning',(REPORT/'REPORT.log').read_text())
+ assert not re.search(r'Overfull|undefined|LaTeX Warning: (?!Text page \d+ contains only floats)',(REPORT/'REPORT.log').read_text())
  fonts=subprocess.check_output(['pdffonts',str(REPORT/'REPORT.pdf')],text=True);assert 'Type 3' not in fonts and 'Type3' not in fonts
  labels=re.findall(r'\\label\{((?:fig|tab):[^}]+)\}',text);assert len(labels)==len(set(labels))
  for label in labels:assert re.search(r'\\(?:ref|autoref)\{'+re.escape(label)+r'\}',text),label

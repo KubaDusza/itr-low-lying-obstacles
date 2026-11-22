@@ -107,7 +107,8 @@ ranked by confidence, each counts as correct if it overlaps an annotated
 box by at least a set IoU, and precision is averaged over all recall
 levels. AP50 uses IoU 0.5; AP50:95 averages thresholds 0.5 to 0.95 and
 so also rewards tight boxes. Its one-to-one matching penalizes different
-groupings (reference/SAM AP50: 0.599/0.630; AP50:95: 0.407/0.445).
+groupings (full GTE-Floor frames; reference/SAM AP50: 0.599/0.630;
+AP50:95: 0.407/0.445).
 
 ISOD objects are connected regions of the reference masks; GTE-Floor
 uses annotated item/group IDs, including disconnected visible parts.

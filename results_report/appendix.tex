@@ -6,14 +6,14 @@
 \label{fig:objects}
 \end{figure}
 
-Figure~\ref{fig:isod-scale} extends the size and range analysis to all
-300 ISOD test frames. Here, each connected region of the reference mask
-is an approximate object: touching objects can merge and one object can
-split into fragments. These are not verified SAM instance labels.
+Figure~\ref{fig:isod-scale} extends the size and distance analysis to all 300 ISOD test frames.
+Here, each connected region of the reference mask counts as one object:
+touching objects can merge and one object can split into fragments, so
+these are not verified object instances.
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{figures/isod_distance_size.pdf}
-\caption{Reference-trained ESANet on ISOD by mask-region area and estimated depth: three-seed means and standard deviations. $n$: regions across frames, not unique physical objects. Depth is the median positive reading inside each region; ten regions with fewer than half valid depth pixels are excluded from (b). Thin-object depth can measure the floor.}
+\caption{Reference-trained ESANet on ISOD by mask-region area and estimated depth: three-seed means and standard deviations. $n$: regions across frames, not unique physical objects. Depth is the median positive reading inside each region; ten regions with fewer than half valid depth pixels are excluded from (b). For thin objects, the depth reading may come from the floor.}
 \label{fig:isod-scale}
 \end{figure}
 
@@ -24,8 +24,8 @@ Table~\ref{tab:experiment-matrix} summarizes the training runs.
 All learned models use 1,400 ISOD training images and 300 validation
 images. We train each model using either the reference obstacle masks
 prepared from ISOD annotations or masks generated automatically by
-SAM~3 from RGB images. Both use the same model architecture, training
-images and validation masks.
+SAM~3 from RGB images. Both runs of a model use the same architecture, training images and
+validation masks.
 
 \begin{table}[H]
 \caption{Training configurations.}
@@ -46,9 +46,9 @@ YOLOv8n detector & RGB & Object boxes & Reference, SAM & 60 & 3\\
 \end{table}
 
 YOLOv8n-seg uses polygons from binary masks, omitting contours below
-20 pixels. The box detector uses separate object IDs, including one box
-for disconnected visible parts of the same object. Unresolved piles
-remain groups.
+20 pixels. The box detector gets one box per annotated object; disconnected visible
+parts of one object share a box, and piles that could not be separated
+stay one group.
 
 \textbf{Reference labels.} We use SAM to identify objects within ISOD's
 not-drivable mask, then apply floor-contact and connected-region rules
@@ -66,8 +66,8 @@ small object on the floor\\
 cable on the floor\\
 things on the floor
 \end{quote}
-Confidence is 0.6 and mask threshold 0.5. Duplicate masks are merged;
-unresolved piles remain groups. We chose prompts on 30 reviewed training
+The confidence threshold is 0.6 and the mask threshold 0.5. Duplicate
+masks are merged. We chose prompts on 30 reviewed training
 frames and checked alternatives on 300 validation frames. Generating
 labels uses only RGB images, without ISOD masks or manual corrections.
 The SAM~3 checkpoint is \textnormal{bodhicitta/sam3}.
@@ -76,8 +76,7 @@ The SAM~3 checkpoint is \textnormal{bodhicitta/sam3}.
 SGD (learning rate 0.01, momentum 0.9, weight decay $10^{-4}$), OneCycle
 scheduling and median-frequency class weights. U-Net uses batch 8 and
 AdamW (learning rate $3\times10^{-4}$), with binary cross-entropy plus
-soft Dice loss. YOLOv8n-seg uses AdamW (learning rate 0.002, no warm-up
-bias rate) and linear learning-rate decay, with mosaic disabled for the
+soft Dice loss. YOLOv8n-seg uses AdamW (learning rate 0.002) and linear learning-rate decay, with mosaic disabled for the
 last ten epochs. The box detector uses COCO initialization, 640-pixel
 inputs, batch 16, SGD (learning rate 0.01, momentum 0.937, weight decay
 $5\times10^{-4}$) and linear decay. Box inference uses confidence 0.25
@@ -87,8 +86,7 @@ selection criteria are in Table~\ref{tab:models}.
 \textbf{Inference speed.} Table~\ref{tab:inference-cost} compares SAM and
 YOLO on the same CPU: float32, eight threads, three timed images after
 warm-up, including preprocessing and transfer back to CPU. SAM shares
-image features across three prompts. GTE RTX~3090 measurements
-time model forward passes only: float32, batch one, 640$\times$448 inputs, 30 warm-ups and
+image features across three prompts. The RTX~3090 rows time only the model forward pass: float32, batch one, 640$\times$448 inputs, 30 warm-ups and
 100 passes, with inputs already on the GPU.
 
 \input{inference_cost_table.tex}
@@ -111,8 +109,10 @@ groupings (full GTE-Floor frames; reference/SAM AP50: 0.599/0.630;
 AP50:95: 0.407/0.445).
 
 ISOD objects are connected regions of the reference masks; GTE-Floor
-uses annotated item/group IDs, including disconnected visible parts.
-There are 262 object/recording pairs and 1,310 object/frame observations.
+objects are the annotated items or groups, including disconnected visible
+parts. GTE-Floor has 262 object/recording pairs (1,310 object/frame
+observations) and is scored only inside each recording's object area
+(Section~\ref{evaluation}).
 Bootstrap intervals resample 64 recordings, keeping each recording's
 five frames together. Table~\ref{tab:full-scores} gives seed variation
 and Table~\ref{tab:per-item} gives per-item recall.
@@ -123,16 +123,16 @@ and Table~\ref{tab:per-item} gives per-item recall.
 \textbf{Reference checks and object size.} A check of 14 previously
 unreviewed training frames gives pixel IoU 0.912; two frames contain
 major errors. This does not verify individual object IDs. Image area is
-foreground pixels (GTE-Floor: 640$\times$362; ISOD: 640$\times$422). Floor-distance marks are
-not per-object range; unreliable thin-object depth and missing ISOD
-calibration prevent physical size estimates.
+foreground pixels (GTE-Floor: 640$\times$362; ISOD: 640$\times$422). The distance marks give the floor distance, not each object's range;
+unreliable depth on thin objects and missing ISOD calibration prevent
+physical size estimates.
 
 \input{per_item_table.tex}
 
 \clearpage
 \section{Training and Validation Curves}\label{app:curves}
 
-Figure~\ref{fig:esanet-curves} shows ESANet optimization and validation.
+Figure~\ref{fig:esanet-curves} shows ESANet training and validation.
 Training loss decreases while validation loss later increases, most
 strongly for depth-only input. Evaluation uses the checkpoint with the
 highest validation obstacle IoU.

@@ -1,0 +1,854 @@
+{
+  "revision": "4f9b2ece534dba79b58b85d4d668be1d2b2f8d76",
+  "area": {
+    "recordings_verified": 64,
+    "object_recordings": 60,
+    "empty_recordings": 4,
+    "rule": "one enclosing box per recording over all five reference frames, plus15px; empty recordings use same-height/background enclosing box",
+    "floor_plane": {
+      "object_recall": {
+        "mean": 0.6946564885496184,
+        "sd": null,
+        "values": [
+          0.6946564885496184
+        ]
+      },
+      "component_f1": {
+        "mean": 0.008959538893357875,
+        "sd": null,
+        "values": [
+          0.008959538893357875
+        ]
+      },
+      "false_regions_per_frame": {
+        "mean": 62.428125,
+        "sd": null,
+        "values": [
+          62.428125
+        ]
+      },
+      "pixel_iou": {
+        "mean": 0.13588187995839995,
+        "sd": null,
+        "values": [
+          0.13588187995839995
+        ]
+      }
+    }
+  },
+  "confidence_intervals": {
+    "rgbd_ref - rgb_ref": {
+      "pixel_iou": {
+        "delta": 0.05277356386646315,
+        "ci95": [
+          0.011878649890438468,
+          0.08887674139210194
+        ],
+        "conservative_symmetric_half_width": 0.04089491397602468
+      },
+      "object_recall": {
+        "delta": 0.014249363867684495,
+        "ci95": [
+          -0.019192017450772324,
+          0.05006304966204758
+        ],
+        "conservative_symmetric_half_width": 0.03581368579436309
+      },
+      "false_regions_per_frame": {
+        "delta": -0.32291666666666685,
+        "ci95": [
+          -0.48020833333333324,
+          -0.16666666666666674
+        ],
+        "conservative_symmetric_half_width": 0.15729166666666639
+      }
+    },
+    "d_ref - rgb_ref": {
+      "pixel_iou": {
+        "delta": -0.3112256234268802,
+        "ci95": [
+          -0.38829877181543826,
+          -0.24033411238246785
+        ],
+        "conservative_symmetric_half_width": 0.07707314838855805
+      },
+      "object_recall": {
+        "delta": -0.24580152671755723,
+        "ci95": [
+          -0.32256744487678335,
+          -0.1689921060851293
+        ],
+        "conservative_symmetric_half_width": 0.07680942063242793
+      },
+      "false_regions_per_frame": {
+        "delta": 2.607291666666667,
+        "ci95": [
+          2.1989322916666665,
+          3.013541666666667
+        ],
+        "conservative_symmetric_half_width": 0.4083593750000003
+      }
+    },
+    "rgb_sam - rgb_ref": {
+      "pixel_iou": {
+        "delta": 0.07708428847529869,
+        "ci95": [
+          0.00533339483829184,
+          0.12887873399864097
+        ],
+        "conservative_symmetric_half_width": 0.07175089363700685
+      },
+      "object_recall": {
+        "delta": 0.1529262086513995,
+        "ci95": [
+          0.09376566040250568,
+          0.21746617466174656
+        ],
+        "conservative_symmetric_half_width": 0.06453996601034706
+      },
+      "false_regions_per_frame": {
+        "delta": 0.6822916666666667,
+        "ci95": [
+          0.32705729166666675,
+          1.0864583333333333
+        ],
+        "conservative_symmetric_half_width": 0.40416666666666656
+      }
+    },
+    "rgbd_sam - rgbd_ref": {
+      "pixel_iou": {
+        "delta": 0.05846709527781757,
+        "ci95": [
+          0.010517700330671918,
+          0.09970905046840371
+        ],
+        "conservative_symmetric_half_width": 0.04794939494714565
+      },
+      "object_recall": {
+        "delta": 0.11043256997455475,
+        "ci95": [
+          0.0569219576719576,
+          0.1648775272968822
+        ],
+        "conservative_symmetric_half_width": 0.05444495732232746
+      },
+      "false_regions_per_frame": {
+        "delta": 0.8343750000000002,
+        "ci95": [
+          0.5677083333333335,
+          1.127083333333333
+        ],
+        "conservative_symmetric_half_width": 0.2927083333333328
+      }
+    },
+    "d_sam - d_ref": {
+      "pixel_iou": {
+        "delta": -0.008803060472449942,
+        "ci95": [
+          -0.022279455068241548,
+          0.002349384694817207
+        ],
+        "conservative_symmetric_half_width": 0.013476394595791606
+      },
+      "object_recall": {
+        "delta": -0.019338422391857513,
+        "ci95": [
+          -0.04163535641796517,
+          0.0022506966005891435
+        ],
+        "conservative_symmetric_half_width": 0.022296934026107655
+      },
+      "false_regions_per_frame": {
+        "delta": -0.19687500000000036,
+        "ci95": [
+          -0.3874999999999993,
+          -0.01039062499999981
+        ],
+        "conservative_symmetric_half_width": 0.19062499999999893
+      }
+    },
+    "unet_sam - unet_ref": {
+      "pixel_iou": {
+        "delta": 0.09155071595477021,
+        "ci95": [
+          0.034634415568274686,
+          0.13716546715551384
+        ],
+        "conservative_symmetric_half_width": 0.056916300386495526
+      },
+      "object_recall": {
+        "delta": 0.008142493638676862,
+        "ci95": [
+          -0.022632341062216673,
+          0.03806236013242327
+        ],
+        "conservative_symmetric_half_width": 0.030774834700893535
+      },
+      "false_regions_per_frame": {
+        "delta": -0.043749999999999956,
+        "ci95": [
+          -0.25624999999999987,
+          0.1625000000000001
+        ],
+        "conservative_symmetric_half_width": 0.2124999999999999
+      }
+    },
+    "seg_sam - seg_ref": {
+      "pixel_iou": {
+        "delta": 0.13253040090582274,
+        "ci95": [
+          0.06808435560006457,
+          0.16333228136416025
+        ],
+        "conservative_symmetric_half_width": 0.06444604530575818
+      },
+      "object_recall": {
+        "delta": 0.061832061068702426,
+        "ci95": [
+          0.025721686474583835,
+          0.10075786713286719
+        ],
+        "conservative_symmetric_half_width": 0.038925806064164764
+      },
+      "false_regions_per_frame": {
+        "delta": 0.43333333333333346,
+        "ci95": [
+          0.14999999999999997,
+          0.7697916666666667
+        ],
+        "conservative_symmetric_half_width": 0.3364583333333332
+      }
+    },
+    "boxes_sam - boxes_ref": {
+      "object_recall": {
+        "delta": 0.04478371501272238,
+        "ci95": [
+          0.008597900463258168,
+          0.08363247339084448
+        ],
+        "conservative_symmetric_half_width": 0.0388487583781221
+      },
+      "false_regions_per_frame": {
+        "delta": 0.04166666666666674,
+        "ci95": [
+          -0.09166666666666679,
+          0.17500000000000004
+        ],
+        "conservative_symmetric_half_width": 0.13333333333333353
+      }
+    }
+  },
+  "donor_overlap": {
+    "frame_mean_fraction": 0.22162909665597177,
+    "pooled_pixel_fraction": 0.09715924794394687,
+    "nonempty_frames": 300,
+    "canonical_object_frame_observations": 1310,
+    "zero_overlap_observations": 395,
+    "recall": {
+      "normal": {
+        "mean": 0.5898734177215189,
+        "per_seed": [
+          0.5341772151898734,
+          0.5746835443037974,
+          0.660759493670886
+        ]
+      },
+      "permuted_depth": {
+        "mean": 0.6016877637130801,
+        "per_seed": [
+          0.529113924050633,
+          0.6278481012658228,
+          0.6481012658227848
+        ]
+      },
+      "missing_raw_depth": {
+        "mean": 0.07763713080168776,
+        "per_seed": [
+          0.13670886075949368,
+          0.05063291139240506,
+          0.04556962025316456
+        ]
+      }
+    },
+    "changed_empty_frames": 0
+  },
+  "legacy_overlap_subset": {
+    "matched_observations": 1160,
+    "zero_overlap_observations": 325,
+    "recall": {
+      "normal": 0.7148717948717949,
+      "permuted_depth": 0.7312820512820513
+    }
+  },
+  "cloth_tissue": {
+    "normal": {
+      "observations": 15,
+      "detected": 8
+    },
+    "permuted_depth": {
+      "observations": 15,
+      "detected": 0
+    }
+  },
+  "full_frame_vs_area": {
+    "ESANet RGB / ref": {
+      "full_frame": {
+        "object_recall": {
+          "mean": 0.628498727735369,
+          "sd": 0.004907710310937882,
+          "values": [
+            0.6305343511450382,
+            0.6229007633587786,
+            0.6320610687022901
+          ]
+        },
+        "component_f1": {
+          "mean": 0.356437812990081,
+          "sd": 0.03382779990640962,
+          "values": [
+            0.3930198488523969,
+            0.35000580157862204,
+            0.3262877885392241
+          ]
+        },
+        "false_regions_per_frame": {
+          "mean": 3.654166666666667,
+          "sd": 0.7622459446978599,
+          "values": [
+            2.94375,
+            3.559375,
+            4.459375
+          ]
+        },
+        "pixel_iou": {
+          "mean": 0.48582027950443446,
+          "sd": 0.07500689400701974,
+          "values": [
+            0.5148977495038775,
+            0.40062809658881926,
+            0.5419349924206068
+          ]
+        }
+      },
+      "object_area": {
+        "object_recall": {
+          "mean": 0.628498727735369,
+          "sd": 0.004907710310937882,
+          "values": [
+            0.6305343511450382,
+            0.6229007633587786,
+            0.6320610687022901
+          ]
+        },
+        "component_f1": {
+          "mean": 0.48222356134966854,
+          "sd": 0.02310640993914835,
+          "values": [
+            0.5088043305489266,
+            0.4669323739467117,
+            0.4709339795533673
+          ]
+        },
+        "false_regions_per_frame": {
+          "mean": 1.1229166666666668,
+          "sd": 0.19794681787877605,
+          "values": [
+            0.9,
+            1.190625,
+            1.278125
+          ]
+        },
+        "pixel_iou": {
+          "mean": 0.5206266899970678,
+          "sd": 0.08382433136925352,
+          "values": [
+            0.5481074780473846,
+            0.4265114040864294,
+            0.5872611878573893
+          ]
+        }
+      }
+    },
+    "ESANet RGB / SAM": {
+      "full_frame": {
+        "object_recall": {
+          "mean": 0.7814249363867685,
+          "sd": 0.05954850880940486,
+          "values": [
+            0.8404580152671756,
+            0.7213740458015268,
+            0.7824427480916031
+          ]
+        },
+        "component_f1": {
+          "mean": 0.3461740158406647,
+          "sd": 0.026656087334661394,
+          "values": [
+            0.3226878291643243,
+            0.3751463363392784,
+            0.34068788201839145
+          ]
+        },
+        "false_regions_per_frame": {
+          "mean": 6.425,
+          "sd": 1.30815127780582,
+          "values": [
+            7.75,
+            5.134375,
+            6.390625
+          ]
+        },
+        "pixel_iou": {
+          "mean": 0.46896159030754436,
+          "sd": 0.021469080681856188,
+          "values": [
+            0.4711145120035086,
+            0.4892730962037934,
+            0.4464971627153312
+          ]
+        }
+      },
+      "object_area": {
+        "object_recall": {
+          "mean": 0.7814249363867685,
+          "sd": 0.05954850880940486,
+          "values": [
+            0.8404580152671756,
+            0.7213740458015268,
+            0.7824427480916031
+          ]
+        },
+        "component_f1": {
+          "mean": 0.5337931061297251,
+          "sd": 0.013101609102070056,
+          "values": [
+            0.5250626445523235,
+            0.5488581706343104,
+            0.5274585032025411
+          ]
+        },
+        "false_regions_per_frame": {
+          "mean": 1.8052083333333335,
+          "sd": 0.39689140386046834,
+          "values": [
+            2.2,
+            1.40625,
+            1.809375
+          ]
+        },
+        "pixel_iou": {
+          "mean": 0.5977109784723665,
+          "sd": 0.02961700827214024,
+          "values": [
+            0.5928276757714123,
+            0.6294661453922898,
+            0.5708391142533975
+          ]
+        }
+      }
+    },
+    "ESANet RGB-D / ref": {
+      "full_frame": {
+        "object_recall": {
+          "mean": 0.6427480916030535,
+          "sd": 0.06157708241106298,
+          "values": [
+            0.5717557251908397,
+            0.6748091603053435,
+            0.6816793893129771
+          ]
+        },
+        "component_f1": {
+          "mean": 0.427636988401569,
+          "sd": 0.04906092407836679,
+          "values": [
+            0.37474410005576614,
+            0.43651268861605763,
+            0.4716541765328831
+          ]
+        },
+        "false_regions_per_frame": {
+          "mean": 2.844791666666667,
+          "sd": 0.59900905582331,
+          "values": [
+            3.428125,
+            2.875,
+            2.23125
+          ]
+        },
+        "pixel_iou": {
+          "mean": 0.5536220222076322,
+          "sd": 0.08829570666280594,
+          "values": [
+            0.45167379813742764,
+            0.6035706968810265,
+            0.6056215716044426
+          ]
+        }
+      },
+      "object_area": {
+        "object_recall": {
+          "mean": 0.6427480916030535,
+          "sd": 0.06157708241106298,
+          "values": [
+            0.5717557251908397,
+            0.6748091603053435,
+            0.6816793893129771
+          ]
+        },
+        "component_f1": {
+          "mean": 0.549663899606768,
+          "sd": 0.02959590339448738,
+          "values": [
+            0.5155357812174145,
+            0.5651881051923193,
+            0.56826781241057
+          ]
+        },
+        "false_regions_per_frame": {
+          "mean": 0.7999999999999999,
+          "sd": 0.04603412457080074,
+          "values": [
+            0.853125,
+            0.775,
+            0.771875
+          ]
+        },
+        "pixel_iou": {
+          "mean": 0.573400253863531,
+          "sd": 0.08972702760785217,
+          "values": [
+            0.47026339646434245,
+            0.6335144983641388,
+            0.6164228667621118
+          ]
+        }
+      }
+    },
+    "ESANet RGB-D / SAM": {
+      "full_frame": {
+        "object_recall": {
+          "mean": 0.7531806615776082,
+          "sd": 0.03426055343152326,
+          "values": [
+            0.7137404580152672,
+            0.7755725190839695,
+            0.7702290076335878
+          ]
+        },
+        "component_f1": {
+          "mean": 0.35630669622072814,
+          "sd": 0.029336247325271448,
+          "values": [
+            0.33620440506503785,
+            0.34274558174477093,
+            0.3899701018523756
+          ]
+        },
+        "false_regions_per_frame": {
+          "mean": 6.03125,
+          "sd": 0.7929560497751437,
+          "values": [
+            6.490625,
+            6.4875,
+            5.115625
+          ]
+        },
+        "pixel_iou": {
+          "mean": 0.49784216415772803,
+          "sd": 0.03714464364222114,
+          "values": [
+            0.46427205532613386,
+            0.5377466994518622,
+            0.4915077376951881
+          ]
+        }
+      },
+      "object_area": {
+        "object_recall": {
+          "mean": 0.7531806615776082,
+          "sd": 0.03426055343152326,
+          "values": [
+            0.7137404580152672,
+            0.7755725190839695,
+            0.7702290076335878
+          ]
+        },
+        "component_f1": {
+          "mean": 0.5436116859755052,
+          "sd": 0.0036597211297219115,
+          "values": [
+            0.5435372573596624,
+            0.5399897468248804,
+            0.5473080537419729
+          ]
+        },
+        "false_regions_per_frame": {
+          "mean": 1.6343750000000001,
+          "sd": 0.11340779569765032,
+          "values": [
+            1.50625,
+            1.675,
+            1.721875
+          ]
+        },
+        "pixel_iou": {
+          "mean": 0.6318673491413486,
+          "sd": 0.0055888996112285,
+          "values": [
+            0.6257866572967964,
+            0.6330356136329476,
+            0.6367797764943021
+          ]
+        }
+      }
+    }
+  },
+  "sam": {
+    "model": "bodhicitta/sam3",
+    "revision": "cba430d22f6fdc3f06ad3841274ec7bb55885f2f",
+    "final_proposal_floor_rgb_scale": 1.0,
+    "final_auto_input": "full RGB and text only",
+    "exploratory_dimmed_cache_exists": true
+  },
+  "profile": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "torch": "2.14.0+cu130",
+    "dtype": "float32",
+    "batch": 1,
+    "warmup": 30,
+    "repeats": 100,
+    "timing": "CUDA events around model forward with inputs already on GPU",
+    "models": {
+      "esanet_rgb": {
+        "parameters": 32051120,
+        "input_shapes": [
+          [
+            1,
+            3,
+            448,
+            640
+          ]
+        ],
+        "forward_median_ms": 8.713215827941895,
+        "forward_p90_ms": 8.822886753082276
+      },
+      "esanet_depth": {
+        "parameters": 32044848,
+        "input_shapes": [
+          [
+            1,
+            1,
+            448,
+            640
+          ]
+        ],
+        "forward_median_ms": 8.690688133239746,
+        "forward_p90_ms": 8.805785655975342
+      },
+      "esanet_rgbd": {
+        "parameters": 46877104,
+        "input_shapes": [
+          [
+            1,
+            3,
+            448,
+            640
+          ],
+          [
+            1,
+            1,
+            448,
+            640
+          ]
+        ],
+        "forward_median_ms": 13.939711570739746,
+        "forward_p90_ms": 14.197980690002442
+      },
+      "unet_rgb": {
+        "parameters": 6628945,
+        "input_shapes": [
+          [
+            1,
+            3,
+            448,
+            640
+          ]
+        ],
+        "forward_median_ms": 3.9741439819335938,
+        "forward_p90_ms": 4.003225803375244
+      },
+      "yolov8n_seg_rgb": {
+        "parameters": 3263811,
+        "input_shapes": [
+          [
+            1,
+            3,
+            448,
+            640
+          ]
+        ],
+        "forward_median_ms": 5.616111993789673,
+        "forward_p90_ms": 5.642361640930176
+      }
+    }
+  },
+  "training_comparison": {
+    "argument_files": [
+      "results/frozen_v1/glaurung/runs/esanet_full_rgb_reference_s0/isod/checkpoints_15_11_2026-11_46_47-457528/args.json",
+      "results/triton_20261121/production/runs/rgbd_reference210_s0/history/isod/checkpoints_21_11_2026-16_24_36-681263/args.json"
+    ],
+    "differences": {
+      "modality": [
+        "rgb",
+        "rgbd"
+      ],
+      "results_dir": [
+        "/data/dream/cs_courses/jdusza_itr/sam_review_20261114/paired_v1/runs/esanet_full_rgb_reference_s0",
+        "/tmp/itr-21743095.RTzvTl/itr/runs/rgbd_reference210_s0/fit_run"
+      ],
+      "dataset_dir": [
+        "/data/dream/cs_courses/jdusza_itr/sam_review_20261114/paired_v1/esanet_data_full_reference",
+        "/tmp/itr-21743095.RTzvTl/itr/esanet_data_full_sam_v2"
+      ]
+    },
+    "rgbd_runtimes": {
+      "reference_s0": {
+        "torch": "2.10.0",
+        "cuda": "12.9",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "job": {
+          "id": "rgbd_reference210_s0",
+          "kind": "rgbd",
+          "seed": 0,
+          "epochs": 500,
+          "label_source": "reference"
+        },
+        "slurm_job": "21743095",
+        "input_archives": {
+          "data.tar.gz": "85b72c95d5970283bb1ace5a72806398c2630687d1a22c5ba9b912a26652578f",
+          "source.tar.gz": "b6a1770ccface82c8d58a9c5a0e406ba0771cd9f74c880a9d197fce04d404224",
+          "depth_stats.json": "5cbf084d3b20f8df5cf6843bcce85ba09894a3a2f996ad248a9cca9c88253cf8"
+        },
+        "runner_sha256": "3e3186ed7d5a83ec3cb043980aed7e7e63e4391b424dfdec4a4c6ee5eb1fd795",
+        "controller_sha256": "b0b3a9f043caf53bb6a485cc710bd74a161f86e4421e41f35b9d17050fff8cf2",
+        "checkpoint_policy": "periodic latest plus best model; final selected model; CSV histories retained"
+      },
+      "reference_s1": {
+        "torch": "2.10.0",
+        "cuda": "12.9",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "job": {
+          "id": "rgbd_reference210_s1",
+          "kind": "rgbd",
+          "seed": 1,
+          "epochs": 500,
+          "label_source": "reference"
+        },
+        "slurm_job": "21745735",
+        "input_archives": {
+          "data.tar.gz": "85b72c95d5970283bb1ace5a72806398c2630687d1a22c5ba9b912a26652578f",
+          "source.tar.gz": "b6a1770ccface82c8d58a9c5a0e406ba0771cd9f74c880a9d197fce04d404224",
+          "depth_stats.json": "5cbf084d3b20f8df5cf6843bcce85ba09894a3a2f996ad248a9cca9c88253cf8"
+        },
+        "runner_sha256": "3e3186ed7d5a83ec3cb043980aed7e7e63e4391b424dfdec4a4c6ee5eb1fd795",
+        "controller_sha256": "b0b3a9f043caf53bb6a485cc710bd74a161f86e4421e41f35b9d17050fff8cf2",
+        "checkpoint_policy": "periodic latest plus best model; final selected model; CSV histories retained"
+      },
+      "reference_s2": {
+        "torch": "2.10.0",
+        "cuda": "12.9",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "job": {
+          "id": "rgbd_reference210_s2",
+          "kind": "rgbd",
+          "seed": 2,
+          "epochs": 500,
+          "label_source": "reference"
+        },
+        "slurm_job": "21752456",
+        "input_archives": {
+          "data.tar.gz": "85b72c95d5970283bb1ace5a72806398c2630687d1a22c5ba9b912a26652578f",
+          "source.tar.gz": "b6a1770ccface82c8d58a9c5a0e406ba0771cd9f74c880a9d197fce04d404224",
+          "depth_stats.json": "5cbf084d3b20f8df5cf6843bcce85ba09894a3a2f996ad248a9cca9c88253cf8"
+        },
+        "runner_sha256": "3e3186ed7d5a83ec3cb043980aed7e7e63e4391b424dfdec4a4c6ee5eb1fd795",
+        "controller_sha256": "b0b3a9f043caf53bb6a485cc710bd74a161f86e4421e41f35b9d17050fff8cf2",
+        "checkpoint_policy": "periodic latest plus best model; final selected model; CSV histories retained"
+      },
+      "sam_s0": {
+        "torch": "2.10.0",
+        "cuda": "12.9",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "job": {
+          "id": "rgbd_sam210_s0",
+          "kind": "rgbd",
+          "seed": 0,
+          "epochs": 500,
+          "label_source": "sam"
+        },
+        "slurm_job": "21743127",
+        "input_archives": {
+          "data.tar.gz": "85b72c95d5970283bb1ace5a72806398c2630687d1a22c5ba9b912a26652578f",
+          "source.tar.gz": "b6a1770ccface82c8d58a9c5a0e406ba0771cd9f74c880a9d197fce04d404224",
+          "depth_stats.json": "5cbf084d3b20f8df5cf6843bcce85ba09894a3a2f996ad248a9cca9c88253cf8"
+        },
+        "runner_sha256": "3e3186ed7d5a83ec3cb043980aed7e7e63e4391b424dfdec4a4c6ee5eb1fd795",
+        "controller_sha256": "b0b3a9f043caf53bb6a485cc710bd74a161f86e4421e41f35b9d17050fff8cf2",
+        "checkpoint_policy": "periodic latest plus best model; final selected model; CSV histories retained"
+      },
+      "sam_s1": {
+        "torch": "2.10.0",
+        "cuda": "12.9",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "job": {
+          "id": "rgbd_sam210_s1",
+          "kind": "rgbd",
+          "seed": 1,
+          "epochs": 500,
+          "label_source": "sam"
+        },
+        "slurm_job": "21745931",
+        "input_archives": {
+          "data.tar.gz": "85b72c95d5970283bb1ace5a72806398c2630687d1a22c5ba9b912a26652578f",
+          "source.tar.gz": "b6a1770ccface82c8d58a9c5a0e406ba0771cd9f74c880a9d197fce04d404224",
+          "depth_stats.json": "5cbf084d3b20f8df5cf6843bcce85ba09894a3a2f996ad248a9cca9c88253cf8"
+        },
+        "runner_sha256": "3e3186ed7d5a83ec3cb043980aed7e7e63e4391b424dfdec4a4c6ee5eb1fd795",
+        "controller_sha256": "b0b3a9f043caf53bb6a485cc710bd74a161f86e4421e41f35b9d17050fff8cf2",
+        "checkpoint_policy": "periodic latest plus best model; final selected model; CSV histories retained"
+      },
+      "sam_s2": {
+        "torch": "2.10.0",
+        "cuda": "12.9",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "job": {
+          "id": "rgbd_sam210_s2",
+          "kind": "rgbd",
+          "seed": 2,
+          "epochs": 500,
+          "label_source": "sam"
+        },
+        "slurm_job": "21743050",
+        "input_archives": {
+          "data.tar.gz": "85b72c95d5970283bb1ace5a72806398c2630687d1a22c5ba9b912a26652578f",
+          "source.tar.gz": "b6a1770ccface82c8d58a9c5a0e406ba0771cd9f74c880a9d197fce04d404224",
+          "depth_stats.json": "5cbf084d3b20f8df5cf6843bcce85ba09894a3a2f996ad248a9cca9c88253cf8"
+        },
+        "runner_sha256": "3e3186ed7d5a83ec3cb043980aed7e7e63e4391b424dfdec4a4c6ee5eb1fd795",
+        "controller_sha256": "b0b3a9f043caf53bb6a485cc710bd74a161f86e4421e41f35b9d17050fff8cf2",
+        "checkpoint_policy": "periodic latest plus best model; final selected model; CSV histories retained"
+      }
+    }
+  },
+  "evidence_sha256": {
+    "code/make_gte_test_area.py": "640ad97935c8a28b19a22451149822068ff3ad2b01ca335de968a85536c42e08",
+    "code/bootstrap_gte_contrasts.py": "f239442926fddf76bdb3c5121903d6811ebf0ec690e63835244cd516d4435f73",
+    "results/results_report_20261122/report_numbers.json": "e62ed0e82cc5feebcffed020b97f601434e7516de93116cf49d8886bfd75d36f",
+    "results/results_report_20261122/revision/objects.csv": "4b8009a2d1ddc8658230d0ad28945659c8402a5b9e9a6654733be4903621f1f2",
+    "results/gte_instance_proposals_20261121/manifest.json": "3d7b655c9a4ff679024bd4f5fef68ccee9a36309414f62bea7ff3302b572ade4",
+    "data/ISOD_sam_review/source-full-crayon/manifest.json": "bd3bc08580e8e88c2198aa33be36cf5f54b3e3510f816c198f136a558749ff73",
+    "data/ISOD_sam_all_v2/manifest.json": "4bfde617cccb84b42dd28233f42089d2d07c0849215982c603f407787ecc5351",
+    "results/frozen_v1/shire/model-profile.json": "3295246751d805b2edf7058e7c0db344d2b873061d16f16d205ebe7ffb2c2d04"
+  }
+}

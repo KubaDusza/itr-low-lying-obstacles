@@ -1,0 +1,82 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.14.0+cu130",
+  "dtype": "float32",
+  "batch": 1,
+  "warmup": 30,
+  "repeats": 100,
+  "timing": "CUDA events around model forward with inputs already on GPU",
+  "models": {
+    "esanet_rgb": {
+      "parameters": 32051120,
+      "input_shapes": [
+        [
+          1,
+          3,
+          448,
+          640
+        ]
+      ],
+      "forward_median_ms": 8.713215827941895,
+      "forward_p90_ms": 8.822886753082276
+    },
+    "esanet_depth": {
+      "parameters": 32044848,
+      "input_shapes": [
+        [
+          1,
+          1,
+          448,
+          640
+        ]
+      ],
+      "forward_median_ms": 8.690688133239746,
+      "forward_p90_ms": 8.805785655975342
+    },
+    "esanet_rgbd": {
+      "parameters": 46877104,
+      "input_shapes": [
+        [
+          1,
+          3,
+          448,
+          640
+        ],
+        [
+          1,
+          1,
+          448,
+          640
+        ]
+      ],
+      "forward_median_ms": 13.939711570739746,
+      "forward_p90_ms": 14.197980690002442
+    },
+    "unet_rgb": {
+      "parameters": 6628945,
+      "input_shapes": [
+        [
+          1,
+          3,
+          448,
+          640
+        ]
+      ],
+      "forward_median_ms": 3.9741439819335938,
+      "forward_p90_ms": 4.003225803375244
+    },
+    "yolov8n_seg_rgb": {
+      "parameters": 3263811,
+      "input_shapes": [
+        [
+          1,
+          3,
+          448,
+          640
+        ]
+      ],
+      "forward_median_ms": 5.616111993789673,
+      "forward_p90_ms": 5.642361640930176
+    }
+  }
+}

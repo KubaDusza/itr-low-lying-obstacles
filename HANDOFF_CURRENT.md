@@ -1,109 +1,82 @@
-# Current project handoff — 2026-11-22
+# Current ITR handoff — 29 November 2026 (Europe/Paris)
 
-This is the active entry point. Earlier Codex/Claude handoffs and the full revision history are preserved; their pending-job and old-test-subset states are superseded.
+This is the current snapshot. Older dated handoffs and earlier versions of this file are historical. Material decisions and work history remain in `results/session_handoff_20261122/REVISION_LOG.md`; report writing rules are in `results_report/REVIEW_NOTES.md`. Read the shared working agreements before substantial work.
 
-## Completed
+## Objective and scope
 
-- All **36 learned runs** are complete, including the final six automatic-SAM-label U-Net/YOLOv8n-seg runs. Every model/label-source pair has three seeds.
-- Final restarted jobs **21782791 / 21782792** all exited **0:0**. U-Net:15 epochs, chosen11/8/4. YOLOv8n-seg:60-epochs, chosen `epoch45.pt / epoch45.pt / epoch40.pt` (filenames are zero-based). Checkpoint selection used reference validation data, not test scores.
-- All methods have evaluation on **300 ISOD test images** and **320 GTE-Floor images**. ISOD v2 references are270 assisted masks plus30 reviewed overrides; never revert to the earlier30image evaluation.
-- The final report includes both new rows, their numerical discussion, and both-label-source RGB training curves. The earlier36 runs/table mismatch is fixed.
-- Main results/conclusion remain within the first six pages; references are on page6. Appendices have been repaginated to keep headings with content and make examples readable. The approved survey is unchanged.
-- Scratch cleanup removed44obsolete optimizer/resume/gate/duplicate checkpoints, freeing **656 MiB**. Selected models, datasets, current60-epoch runs and active outputs were preserved. Exact deletion audit: `results/scratch_cleanup_20261122/scratch_cleanup_20261122.json`.
-- No further GTE access is needed. All 12formerlyGTE-only ESANet checkpoints are mirrored on Triton. New SAM baseline outputs are on Triton home, avoiding the full scratch quota.
+Jakub asked to pull changes, get oriented on Claude's work, retrieve Canvas feedback, and verify Juan's revised final article and six technical questions. This review does not authorize submission or messages to anyone. No article source, figure, prediction, label or training configuration was changed on 29 November.
 
-## Final results to remember
+The downloaded partner draft is a useful base. Preserve its question-led structure and sound wording; make targeted scientific corrections rather than another wholesale rewrite. Distinguish reference creation using ISOD annotations from the RGB-only automatic-label experiment. Use plain language and explain findings with a few supporting values. Raw grades, private feedback and partner drafts stay local.
 
-Three-seed means, reference → automaticSAM labels:
+## Git and documents
 
-| Model | ISOD object recall | GTE object recall | GTE pixel IoU | GTE component F1 |
-|---|---|---|---|---|
-| U-Net | .750 → .733 | .464 → .472 | .487 → .559 | .388 → .357 |
-| YOLOv8n-seg | .751 → .747 | .600 → .662 | .450 → .578 | .522 → .514 |
+- Branch: **results-report-revision**. No incoming changes from `git pull --ff-only origin results-report-revision` on 29 November. The new remote `esanet-pilot` branch contains older pilot work; it was not merged.
+- Canonical local results-report source/PDF revision before this audit: **4f9b2ece**. Seventeen existing local Claude commits had not reached GitHub; they are now pushed. This explains why Juan's verification at `44b157b4` could not find the scoring-area code or current bootstrap estimator.
+- Nov29 review record: `reviews/20261129/TECHNICAL_ANSWERS.md`, `verify_state.py`, `verification.json`, and `evidence/rtx3090_model_profile.json`. Check `git log -1 -- reviews/20261129/TECHNICAL_ANSWERS.md` for the audit commit; do not confuse it with a new article revision.
+- Pre-existing tracked edits in **HANDOVER.md, code/modal.py and code/to_yolo.py** are unrelated and preserved. Many research files/caches are untracked; do not blanket-stage, reset or delete them. Root AGENTS.md/CLAUDE.md also pre-existed as untracked entry points.
+- `results_report/REPORT.tex` is the approved hand-written TeX source. The current original results report has **13 pages**; its survey remains preserved. The old 18/16/21-page states and pre-ROI numbers are superseded.
+- Original Overleaf upload: https://www.overleaf.com/project/6b040625bb84acfb4778f000 (Nov23, minimal self-contained `results_report/overleaf_upload.zip`, includes the strengths sentence).
+- Submitted Nov22 report was **REPORT-3.pdf**, corresponding to the submitted version around `1b6fff17`. The old handoff's REPORT-2 filename was wrong; the graded attachment and matching hashes establish REPORT-3. Submission was performed previously, not during this review.
+- Partner's new final-article copy: https://www.overleaf.com/project/6b056e484eb87151d490b4a5. It currently shows **Restricted**. Downloaded draft 3 is 10 pages with eight red confirmation markers; the ZIP has no editable article TeX. The live source/build could not be compared with the PDF.
 
-On ISOD, all label-source differences in object recall are within.02; pixel IoU changes by−.04to+.02. These are not claims of identical mask accuracy. DirectSAM has the highest componentF1 (.829ISOD / .673GTE) and GTE recovery .945, but costs183ms ontheH200 partition versus4ms forYOLO boxes.
+## Completed experiments and canonical evidence
 
-Source of truth: `results/results_report_20261122/report_numbers.json`. Paired recording-bootstrap contrasts: `revision/bootstrap_contrasts.json`. New model metadata and hashes: `results/extended_training_20261122/sam_baselines_artifact_registry.json`. Paired-source environment/optimizer checks: `results/results_report_20261122/cohort_integrity.json`.
+All **36 learned report runs** have verified completed artifacts: ESANet RGB/D/RGB-D, U-Net RGB, YOLOv8n-seg RGB and YOLOv8n boxes RGB; two label sources and three seeds per pair. ESANet used 500 epochs, U-Net 15, YOLOseg/boxes 60. Older 15/20-epoch incomplete comparisons and 200-epoch attempts are historical. No new training is required to resolve Juan's questions.
 
-## Canonical workflow
+All methods have results on **300 ISOD test images** and **320 GTE-Floor images**. ISOD test references contain 270 automatically prepared masks and 30 reviewed overrides. Do not revert to 30-image testing or call all 300 hand-reviewed. ISOD connected reference regions are approximations of objects, not verified physical instances. GTE canonical IDs represent annotated items or groups, including disconnected visible pieces.
 
-From repository root:
+Sources:
+
+- `results/results_report_20261122/report_numbers.json`: current report means and bootstrap results.
+- `results/results_report_20261122/revision/`: per-frame/object metrics, checkpoint values, bootstrap contrasts.
+- `results/extended_training_20261122/sam_baselines_artifact_registry.json`: final six runs and artifact hashes.
+- `results/results_report_20261122/cohort_integrity.json`: paired training settings/environment checks.
+- `data/ISOD_reference_test_v2`, `data/ISOD_sam_review/source-full-crayon/manifest.json`, `data/ISOD_sam_all_v2/manifest.json`: reference and automatic-label provenance.
+
+No remote connection was used or requested on Nov29. All needed scoring/prediction evidence is local. Selected formerly GTE-only weights were mirrored to Triton earlier; do not ask Jakub to change VPN from an old handoff. Remote queue state was not inspected today.
+
+## Claude's changes since the old remote revision
+
+Late Nov22 Claude restricted GTE scoring to one 15px-padded rectangle enclosing all reference objects over a recording's five frames. Empty recordings use the enclosing rectangle of object recordings with the same camera height/background. All 64 masks and source are in `results/gte_test_area_20261122/` and `code/make_gte_test_area.py` (commit `d3c1775c`). Inputs were not cropped and models were not rerun. Every annotated object stays inside; scores ignore all predictions outside, including actual false alarms.
+
+Claude rescored all methods and native box outputs with that area, updated tables/range plots, cropped the inventory photos while retaining the tape measure, clarified depth/IoU findings and shortened conclusions. Shared train/validation loss scales were retained; a proposed per-item gains/losses paragraph was reverted. Later local Claude session activity was the Nov23 Overleaf upload, not further experiments. Juan's newer revisions are in his separate draft.
+
+## Verified answers and important corrections
+
+Full answers, exact values and source links: **reviews/20261129/TECHNICAL_ANSWERS.md**.
+
+- The scoring rule is confirmed by pixelwise reconstruction of all 64 masks. Inputs remain full images; only evaluation is restricted.
+- The bootstrap averages per-seed scores after resampling recordings. Juan's draft describes the older pooled-count estimator. The published ± values are conservative symmetric envelopes of percentile intervals; use the actual labelled bounds.
+- Reported RGB-D runs are the PyTorch 2.10 replacement cohort. Training arguments match the RGB configuration apart from modality and paths; hardware/builds and parameter counts differ. Do not claim an equal-capacity input-only comparison.
+- Full-image sensitivity matters: RGB-D reference → SAM training labels give IoU **0.573 → 0.632 inside the area**, but **0.554 → 0.498 on full images**. Object recall is unchanged by the area. State the known reversal.
+- Canonical zero-overlap subset: **395 item/frame observations** (79 item/recording pairs), recall **0.590 own depth / 0.602 swapped depth / 0.078 no depth**. Partner's 0.72/0.73 came from a partial legacy-ID subset. Mean framewise overlap is **22.16%**; pooled pixel overlap is **9.72%**. Tissue recovery **8/15 → 0/15** is confirmed. The instructor's word “overlay” remains ambiguous.
+- Both SAM workflows use `bodhicitta/sam3`, revision `cba430d22f6fdc3f06ad3841274ec7bb55885f2f`. Final reference-proposal floor scale is **1.0 (no dimming)**. Automatic labels use full RGB plus text, with no ISOD mask input. Prompt development used reviewed data; qualify the draft's absolute no-human-annotation claim.
+
+## Canvas feedback and final deadline
+
+Live Canvas final-article assignment https://gatech.instructure.com/courses/529862/assignments/2496804 is due **29 November 2026, 23:59 Europe/Paris**. The UI's 17:59 uses the account's US Eastern timezone, checked in profile/settings. Rubric: 3 points addressing feedback, 1 for coherent integration/clear abstract, 1 each for 6 required sections. It does not require more training or a large appendix.
+
+Main remaining feedback: define depth-swap pairing and floor residual/fit; explain/illustrate the scoring area; lead results with findings and introduce central tables; report seed variation; reconcile average depth findings with specific successes; keep the main paper independent of concise optional appendices; finish abstract last. Earlier bibliography/methodology comments are substantially addressed in draft3. Do not impose the old results-report page 6 layout constraint on the new integrated final article.
+
+Exact grades/rubric text,11 bibliography comments,5 methodology comments,10 results annotations, review-meeting notes and file provenance are local in **reviews/20261129/CANVAS_FEEDBACK_PRIVATE.md** and ignored folders `canvas/`, `partner_package/`, `extracted/`. Normal browser attachment downloads hit Chrome blocking; existing downloaded annotated PDFs were used. No bypass. Results feedback ZIP/local copy hashes agree.
+
+Canvas also lists the code-upload Milestone 2 assignment 2496812 due at the same time, with no submission shown. Its requirements were not further audited. Pushing Git is not that submission.
+
+## Validation and workflow
+
+Independent read-only review audit (no model inference, no network, no modification of report inputs):
 
 ```sh
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MPLCONFIGDIR=/private/tmp/itr-mpl .venv-ml/bin/python code/refresh_results_evaluation.py
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv-ml/bin/python reviews/20261129/verify_state.py
 ```
 
-This runs GTE scoring, full300 ISOD scoring, bootstrap, numeric collection and assets, with logs in `results/results_report_20261122/final_refresh/`. Update hand-written prose from the numeric JSON, then:
+It reconstructs all 64 areas, reproduces all bootstrap contrasts, validates actual depth pairings/current object areas, compares legacy/canonical overlap subsets, checks tissue counts and cache provenance, and records input hashes in `verification.json`. Requires the existing local research data; not all caches are tracked in Git. Partner ZIP scripts were read, not executed.
 
-```sh
-zsh results_report/build.sh
-.venv-ml/bin/python code/audit_results_report.py --visual-reviewed
-```
+For a deliberately requested original-results refresh, the existing canonical pipeline is `code/refresh_results_evaluation.py`, then hand-written TeX edits, `zsh results_report/build.sh`, render/inspect, and `code/audit_results_report.py --visual-reviewed` only after actual visual review. Do not refresh outputs just to get oriented. The legacy make_report_revision_assets.py main/table routine has 30-image diagnostics; current tables come from make_final_report_assets.py/report_numbers.json.
 
-Use `--visual-reviewed` only after actually rendering/inspecting the current PDF. The audit verifies36completed runs,300/320frame coverage, actual schedules, source preservation, references, fonts and layout anchors.
+## Next steps
 
-The older `make_report_revision_assets.py` main/table routine and `revision/domain_comparison.json` include legacy30frame diagnostics and are not the canonical report pipeline. Current tables come from `make_final_report_assets.py` and `report_numbers.json`.
-
-## User decisions to preserve
-
-Read `results_report/REVIEW_NOTES.md`: one integrated experiment design; finding-based results (depth / automatic labels / masks-boxes-cost); concise plain language; no edit-history or formatting-fix prose in the paper; no “teacher” or “condition” group jargon; clear label names; short captions. Retain all scientific limits in the conclusion. Do not force an equivalence claim if the metrics differ. Preserve the survey and TeX workflow. Do not submit the assignment or message anyone.
-
-User-stated deadline from the Claude session:23:59 on November 22, Europe/Paris; the Canvas wording differs and user is aware. Nothing has been submitted.
-
-## Storage / Git
-
-- Worktree branch: **results-report-revision**. Do not switch to/reset the older `/private/tmp/itr-sam-v2-publish` worktree.
-- Triton: `duszaj1@code.triton.aalto.fi`; selected GTE weights `~/itr_weights/esanet_gte`; other runs under `/scratch/work/duszaj1/itr_extended_20261122/runs`.
-- NewSAM U-Net/seg runs are symlinked to `~/itr_runs/unet_logged_sam_s*` / `~/itr_runs/yoloseg_e60_sam_s*`. Large weights stay there; report outputs are local.
-- Current/new test-reference masks are `data/ISOD_reference_test_v2` (annotations only). Baseline frozen training/validation/SAM manifests exactly match the already-published `codex/sam-v2-overnight` branch.
-- Keep model weights, raw RGB/depth, prediction caches, Python envs, build intermediates and raw conversation archives out of Git. Curate code, annotations, metadata, histories, final numeric evidence and PDF.
-- Unrelated legacy code modifications may still be in the main workspace; do not reset or blanket-stage them.
-
-## History and remaining work
-
-`results/session_handoff_20261122/REVISION_LOG.md` records material changes. Full visible Codex and Claude conversation/tool archives are local in that folder, ignored byGit; export manifests provide hashes and record counts. Private reasoning/system instructions/binary images are excluded. See its README for refresh commands.
-
-Remaining project/final-article work is listed as future work in the report: validated physical dimensions/heights, prop-aware ignore regions, on-robot timing, more environments, and better verified individual-instance labels. Those are not unfinished training jobs for this results-report round.
-
-## Latest visual/wording review
-
-Distance/size plot legend moved outside panels; configuration table now says three seeds per label source. Label creation uses plain wording and explicitly distinguishes reviewed and unreviewed masks. Methodology diff against the saved October 25 source: `results_report/methodology_changes.pdf` (red deletions/green additions, no annotations), with exact `.diff` and source hashes alongside. No experiment or numeric changes; report remains 18 pages and passed another rendered review/audit.
-
-## Current appendix and ISOD update (supersedes18-page status)
-
-Report now **16 pages**; main/results/references still end on6. Appendix keeps all training curves, per-item rows and seed SDs but removes duplicated means/secondary tables and unnecessary prose. Checkpoint markers (seed0circle/1triangle/2square) and `checkpoint_table.tex` show all36selected epochs and validation scores; exact values/losses in `revision/checkpoint_values.json`.
-
-New ISOD size/estimated-depth figure is in AppendixA. It uses300frames and4119connected reference regions, **not verified SAM physical-object instances**. Ten regions with<50%positive depth are excluded from depth bins. All9reference-ESANet coverage totals exactly match canonical test scores. Source/evidence: `code/make_isod_scale_analysis.py`, `results/results_report_20261122/isod_scale/`. Canonical refresh now regenerates it. Train/val reference-instance exports cover1700frames; test instance IDs have not been verified/exported. Partner's original size/range analysis was also only GTE. RGB/RGB-D recall is lower for small ISOD regions but not monotonic with estimated depth. Do not claim this measures physical dimensions or object count.
-
-Numeric table highlighting uses comparable label-source groups, includes displayed ties, and uses minima for errors/cost. Configuration/checkpoint/SD tables are not rankings. No existing aggregate metric or model changed.
-
-## Current PDF:13pages (supersedes16-page status)
-
-Removed the entire extra failure-analysis appendix, including the isolated-region gallery and two cable panels. Existing main cloth comparison and all-seed verification are retained; no new cloth figure was added. Removed the cost appendix, memory/parameter and forward-only timing tables. Its core two-row SAM/YOLO CPU/GPU end-to-end latency comparison is now in AppendixB, with brief setup details. User wants only evidence serving the report's main story. Original assets/data remain in Git; no experiments or scores changed. Audit/render checks passed; main results/references still end on6.
-
-## Latest numerical presentation update
-
-Performance comparisons in prose now use signed deltas; absolute scores stay in tables. Bootstrap now computes each seed's score separately before averaging (matching table means), rather than pooling seeds before IoU division. GTE RGB-D−RGB IoU is **+0.068 [95%CI +0.030,+0.104]**, superseding historical +0.069 wording. Audit asserts all finite arm estimates match the table means. No predictions/training/checkpoints/table metrics changed; current report13pages. See revision log for details.
-
-## Latest wording/verification
-
-Confidence intervals are written explicitly (“95% confidence interval: lower to upper”), attached to each metric; no bracket shorthand. Added that detections of real but unannotated floor objects can be useful for navigation, while incomplete references penalize them. Bootstrap now applies the same pixel exclusions as canonical scores as well as the same mean-of-seed estimator. Audit proves every finite arm point equals the table mean. Both datasets' absolute model metrics are unchanged. Regenerated the inline methodology diff after its interval-wording edit. Current13-page PDF and refreshed diff were rendered/reviewed; all checks passed.
-
-## 2026-11-22 ~23:00 CET (Claude, after Codex cut-off)
-
-- Codex's last uncommitted edits (signed deltas, explicit CIs, Fig. cloth paragraph, "higher pixel IoU can hide missed obstacles", recap removed from conclusion, compact cost table) were kept.
-- Conclusion had lost all strengths/limitations (rubric item). Replaced Codex's stray capacity line with one plain paragraph: depth test compares three versions of one network; every result checked on a second dataset/camera/room; limits = GTE-Floor is one room with seven object sets, images not a driving robot, object heights not measured. Future work aligned (measured heights, tests on the driving robot, prop ignore regions, better SAM-label training). Jakub rejected the earlier detailed limitations (test-reference agreement numbers etc.) as irrelevant — keep this short version.
-- Removed the forced \clearpage after the State of the Art: methodology now starts on page 2 (Jakub noticed the split). Moved the cloth figure before the distance figure in the source so both land on page 5 with the results (cloth is now Fig. 3, distance Fig. 4; refs are \ref so text is consistent). Conclusion + references on page 6; appendices start page 7; 13 pages total.
-- Methodology-feedback cropping comment: Appendix A object photos are already compact strips sharing the page; considered addressed.
-- Object-set gallery (Appendix A) is now cropped per the methodology reviewer's comment, keeping the tape measure in every panel: `code/make_object_sets_cropped.py` writes `results_report/figures/object_sets.png` (methodology_report figure untouched). Three panels per row. Report still 13 pages.
-- Appendix C now defines box AP in one plain sentence. Object-set crops loosened for cables, tape rolls and hex keys. Audit survey check ignores \clearpage/\newpage (layout only). Everything Codex had pending at its cut-off (Fig. cloth paragraph, pixel-IoU vs missed-object finding, depth-mismatch finding, cropping comment, handoff) is done.
-- ~23:05: Conclusion rewritten to answer the two questions directly (depth: no average gain, helps raised same-colour objects; SAM labels: can replace hand-corrected labels), then limitations (one room/seven sets; images not driving robot; no measured heights; semi-automatic, partly hand-checked references; reference style affects pixel IoU — ISOD fills some cable loops, GTE props unannotated; GTE cable references were checked and trace cables precisely) and future work (heights; robot in more rooms). SAM-latency sentence removed from conclusion.
-- All 15 references checked against Google Scholar's generated BibTeX: 14 identical; SegmentMeIfYouCan replaced with Scholar's entry (key `chan2021segmentmeifyoucan`, arXiv 2104.14812).
-- New Fig. 5 `figures/depth_iou_findings.pdf` (`make_final_report_assets.depth_and_iou_figure`): (a) RGB-D recall with own/other/no depth, (b) pixel IoU vs object recall. Results text adds SAM-label quality (pixel IoU 0.60 val, 0.73 test). Report 14 pages; references spill to p.7; audit passes (21 figures/tables).
-- ~23:10: **GTE-Floor now scored only inside the test area** (Jakub's request: ignore known props — tape measure, wall bin, rest of poster). `code/make_gte_test_area.py` writes per-recording masks `results/gte_test_area_20261122/` = box around the recording's reference objects (all frames) + 15 px; empty recordings use the union of same height/background boxes. `prepare_report_revision.py` now rescores ALL report models (and native boxes) with `valid=area` and clips pixel counts to the area. Object recall unchanged; pixel IoU/F1/false regions changed. Methodology states the rule and that real false alarms outside the area are also dropped (in limitations too). All prose numbers updated (RGB-D−RGB IoU +0.053 [0.012, 0.089]; SAM labels raise GTE pixel IoU for every RGB model; SAM direct GTE F1 0.799). Full-frame backup PDF in Claude scratchpad only. Cropping the input images to the poster (rerun inference) remains future work.
-- ~23:25: After test-area rescoring also regenerated Table IV (object-set pixel IoU; recall unchanged) and Fig. 4 (pixel IoU by distance) via `make_report_revision_assets.range_plot()`; Appendix C box AP labelled as full-frame Ultralytics values. Removed the remaining `\newpage` inside the State of the Art (layout only). Report 13 pages: results start p.3, page 4 is a float page (Table III, Figs. 3–4), conclusion p.5, references p.6, appendices p.7. Audit updated: survey check ignores page breaks/whitespace, results may start on p.3, float-only-page note allowed. Audit passes.
-- ~23:30: Fig. 5(b) now has a colour legend per model and open-marker legend for label source (circle reference, square SAM 3), plus an Object recall y-label; point labels removed.
-- ~23:35: Confidence intervals in the results now written as value ± half-width (larger side of the near-symmetric bootstrap interval, conservative), e.g. boxes +0.045±0.039; methodology says ± values are 95% CIs from resampling GTE-Floor recordings.
-- ~23:47 full review: fixed conclusion contradiction (fused model needs a depth input but barely uses objects' own depth — removing depth drops recall to 0.08, so 'relies mainly on color' was wrong); removed duplicate object-set figure pointer in GTE-Floor paragraph; clearer depth-intervention and box sentences. Appendix prose checked, no stale values. Audit passes, 13 pages.
-- ~23:45: Final submitted version on Canvas = REPORT-2.pdf (= commit 1b6fff17 PDF). Tried and reverted at Jakub's request: separate training/validation loss scales in ESANet curves (keep shared scale); per-item "where RGB-D helps/hurts" paragraph (judged weak — possible later work: per-item gains on raised/pale items such as carpenter's square +0.18, eye bolt +0.17, tissue +0.12; losses on small dark/thin items such as keycap puller −0.38, screw pile −0.22; needs qualitative figures). Missing CPU/GPU timings for all models also left for the final article.
-- 2026-11-23: Report uploaded to Overleaf as new project 'ITR Results Report (final)' (https://www.overleaf.com/project/6b040625bb84acfb4778f000) from results_report/overleaf_upload.zip (minimal self-contained package, includes strengths sentence = commit fcd43388). Compiles on Overleaf: 13 pages, 0 errors, 1 float-page warning. Partner's original Overleaf project untouched.
+- Give Juan the technical answers/source links. No message has been sent; Jakub decides communication/submission ownership.
+- Obtain invitation/editable sources if asked to revise Juan's Overleaf copy; the downloaded ZIP lacks TeX. Resolve eight flags, correct bootstrap/subset/full-image wording and annotation-saving claim, and recheck abstract/conclusion.
+- Decide whether the optional overlap subset adds enough value; no new training needed. If retained, use canonical masks and label the framewise overlap denominator.
+- Compile and visually check the actual final source, confirm all flags removed and all floats cited, then submit only on explicit instruction. No Nov29 article edits or submission have occurred.

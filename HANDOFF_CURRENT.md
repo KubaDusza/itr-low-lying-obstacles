@@ -18,6 +18,7 @@ The partner's question-led structure and sound wording are preserved. Current ar
 - Original Overleaf upload: https://www.overleaf.com/project/6b040625bb84acfb4778f000 (Nov23, minimal self-contained `results_report/overleaf_upload.zip`, includes the strengths sentence).
 - Submitted Nov22 report was **REPORT-3.pdf**, corresponding to the submitted version around `1b6fff17`. The old handoff's REPORT-2 filename was wrong; the graded attachment and matching hashes establish REPORT-3. Submission was performed previously, not during this review.
 - Current final-article copy: https://www.overleaf.com/project/6b056e484eb87151d490b4a5. Access works now. Downloaded its live source snapshot, verified all three edited files had not changed concurrently, applied corrections in place and compiled successfully. All eight confirmation markers are resolved. The updated final article is 9 pages; source/PDF mirror is `final_article/`. Git identifies its commit via `git log -1 -- final_article/REPORT.tex`.
+- Shareable partner document: `final_article/REVIEW_FOR_JUAN.md` combines the six answers, implemented changes, verified plot values and remaining coordination.
 - Edit evidence: `reviews/20261129/overleaf_changes.diff` and `overleaf_edit_manifest.json`. The original partner review ZIP lacked TeX; the later live source download supplies it. All 22 unchanged original files/assets are byte-identical; only REPORT.tex, results_section.tex and appendix.tex differ.
 
 ## Completed experiments and canonical evidence

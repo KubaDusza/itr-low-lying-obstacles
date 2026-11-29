@@ -3,6 +3,8 @@
 Source mirror of the corrected shared Overleaf draft, updated 29 November 2026:
 https://www.overleaf.com/project/6b056e484eb87151d490b4a5
 
+**Shareable review:** [Answers to Juan’s questions and changes made](REVIEW_FOR_JUAN.md).
+
 `REPORT.pdf` is the final PDF downloaded from Overleaf, not the older results-report PDF. It has 9 pages, including two appendix pages. The original `results_report/` submission remains unchanged.
 
 Rebuild locally from the repository root:

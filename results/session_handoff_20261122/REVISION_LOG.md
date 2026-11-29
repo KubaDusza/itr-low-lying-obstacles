@@ -182,3 +182,9 @@ Implemented source/figure revisions are in current workspace; latest build after
 - User asked if plot values were current. Reproduced the depth/scatter and distance/size plots from current saved metrics, comparing extracted text and vector graphics exactly. Depth bars: 0.642748 own, 0.641221 swapped, 0.077608 no depth; displayed 0.64/0.64/0.08. This differs from the 0.590/0.602 zero-overlap-subset values by denominator, not stale plotting. Evidence: reviews/20261129/plot_verification.json. No existing plot asset was changed.
 - Added a buildable source/PDF mirror in final_article/, exact source diff and file/build hashes in reviews/20261129/overleaf_changes.diff and overleaf_edit_manifest.json. Updated current handoff and report review rules, and recorded user principles in AGENTS.md. Raw feedback/snapshots/rendered checks remain ignored.
 - No new experiments, labels, checkpoints, predictions or dataset scores changed. Historical results_report/ source/PDF remains unchanged. No assignment submitted and no messages sent. Unrelated edits in HANDOVER.md, code/modal.py and code/to_yolo.py remain untouched.
+
+
+## 2026-11-29 — Shareable answers and changes
+
+- At Jakub's request, combined the six technical answers and implemented article changes in `final_article/REVIEW_FOR_JUAN.md`, with source/evidence links and the remaining overlay-interpretation/submission coordination.
+- Rechecked that the final source,9-page PDF and plot hashes match the reviewed artifacts, and no confirmation flags remain. No article or numerical changes in this step. Linked the document from the article README and current handoff; private feedback remains local.

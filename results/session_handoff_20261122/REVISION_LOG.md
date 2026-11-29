@@ -188,3 +188,9 @@ Implemented source/figure revisions are in current workspace; latest build after
 
 - At Jakub's request, combined the six technical answers and implemented article changes in `final_article/REVIEW_FOR_JUAN.md`, with source/evidence links and the remaining overlay-interpretation/submission coordination.
 - Rechecked that the final source,9-page PDF and plot hashes match the reviewed artifacts, and no confirmation flags remain. No article or numerical changes in this step. Linked the document from the article README and current handoff; private feedback remains local.
+
+## 2026-11-29 — supporting values restored in the final article (Claude, finishing Codex's edit)
+
+- Jakub approved adding back about six values from the main table so each Results paragraph has one or two supporting numbers (rubric; grader wrote "Results?" beside the depth-only sentence). Codex had applied them locally and on Overleaf before hitting its usage limit.
+- Verified every value against `report_numbers.json`; changed "This also holds" to "The same holds", because the inserted ISOD clause made "This" ambiguous. Confirmed Overleaf matched Codex's local text before editing (no concurrent partner edits), applied the same phrase change there, and checked the live file is byte-identical to `final_article/results_section.tex`.
+- Checks: local build 9 pages, no warnings; Overleaf recompile 9 pages, 0 errors, 0 warnings; rendered pages 5–7 inspected. Evidence: `reviews/20261129/supporting_values.diff`, `overleaf_changes.diff`, `overleaf_edit_manifest.json`.

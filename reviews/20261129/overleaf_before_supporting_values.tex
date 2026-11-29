@@ -1,0 +1,166 @@
+\section{Results}\label{sec:results}
+
+\input{main_results_table.tex}
+
+\begin{figure*}[!b]
+\centering
+\includegraphics[width=\textwidth]{figures/detection_by_distance_size.pdf}
+\caption{Reference-trained ESANet RGB (blue), D (gray) and RGB-D (orange) on GTE-Floor by floor distance and object image area: three-seed means and standard deviations. $n$: recordings (a, b) or object/recording pairs (c). Distance, size and object set are confounded.}
+\label{fig:range-size}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/cloth_main.pdf}
+\caption{Four cloths on bare floor and on the white poster at 0.75 m (frame 2, seed 2): 1 flat white towel, 2 crumpled white tissue, 3 flat pink cloth, 4 crumpled purple cloth. Green: true positive; blue: false negative; red: false positive; orange: reference-trained YOLOv8n boxes. Below each image, 2:15 means that item 2 was found (at least half covered) in 15 of 15 observations (three seeds $\times$ five frames). Depth residual: red is in front of the fitted floor, blue behind it; colors saturate at $\pm$50~mm. It is not object height.}
+\label{fig:cloth}
+\end{figure*}
+
+Table~\ref{tab:main} compares all methods on both datasets, grouped by
+training label. Rows within a group compare models and inputs; matching
+rows between groups compare label sources. Table~\ref{tab:object-sets}
+breaks the reference-trained ESANet results down by object set. All models
+were trained on ISOD and tested without fine-tuning.
+
+\subsection{Does depth help? (RQ1)}
+
+\textbf{Depth alone is much weaker than RGB.} ESANet D finds fewer than
+half the annotated objects on both datasets, while RGB finds most
+(Table~\ref{tab:main}). The floor-plane fit covers many objects but also
+marks much of the surrounding floor, producing about 62 false regions per
+GTE-Floor frame. Its high recall therefore does not mean that it reliably
+separates objects from the floor.
+
+\textbf{Adding depth to RGB changes object recall little.} RGB and RGB-D
+find similar shares of the annotated objects on both datasets. This also
+holds with SAM~3 training labels, where RGB has slightly higher recall on
+GTE-Floor. Fusion does not consistently increase average object recovery.
+
+\textbf{Pixel IoU improves on GTE-Floor, but less than it varies between
+seeds.} Reference-trained RGB-D has the highest IoU of the three ESANet
+inputs in all seven object sets (Table~\ref{tab:object-sets}), despite
+finding about as many objects as RGB. Better mask agreement therefore
+does not imply that more hazards are found. The gain is smaller than the
+variation between training seeds. The additional RGB-D encoder and the
+different training environments also prevent attributing it to depth
+alone. On ISOD, the two IoUs are almost equal.
+
+\textbf{Small and thin objects are hard for every input.} To see
+where detection fails, Fig.~\ref{fig:range-size} separates the results by
+distance and object area. For RGB and RGB-D, recall is clearly lower at
+2.5~m than at the shorter distances, and objects below 100~pixels are the
+hardest for all three inputs. Screws and hex keys are the hardest object
+sets for every input (Table~\ref{tab:object-sets}).
+
+\textbf{Depth can help when a raised object looks like its background.}
+Figure~\ref{fig:cloth} compares flat and crumpled cloths to show such a
+case. On the white poster, D consistently finds the crumpled white tissue
+that RGB misses. The flat pink cloth shows the opposite: RGB finds it,
+while D misses it. RGB-D keeps part of both advantages, but does not
+consistently recover both objects. All three versions miss the flat white towel on the poster,
+where neither color nor height appears to separate it clearly. A possible
+explanation, which we did not test, is that small or flat objects change
+the depth by an amount similar to the sensor noise.
+
+\textbf{On average, RGB-D needs a depth image but not the correct one.}
+Figure~\ref{fig:findings}a shows the test of Section~\ref{depth-swap}.
+Removing depth reduces average recall from 0.64 to 0.08, while swapping
+it for another recording's depth leaves recall almost unchanged. The same
+pattern holds for objects whose masks do not overlap donor-object masks.
+
+\textbf{The average can hide individual objects.} In the poster scene of
+Fig.~\ref{fig:cloth}, RGB-D finds the crumpled tissue in 8 of 15
+observations with its own depth and in 0 of 15 with the swapped depth, while
+recovery of the pink and purple cloths does not change. In this
+scene, finding the tissue depended on its own depth image. This is an exploratory observation
+from one scene, examined after seeing the results; it is not general proof,
+and for some other items recall rises after the swap.
+
+\input{object_set_table.tex}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/depth_iou_findings.pdf}
+\caption{GTE-Floor. (a) Object recall of reference-trained ESANet RGB-D given its own depth, another recording's depth, or no depth (three-seed means and standard deviations). (b) Pixel IoU against object recall for each method.}
+\label{fig:findings}
+\end{figure}
+
+\subsection{Can SAM 3 labels replace reference labels? (RQ2)}
+
+\textbf{Models trained on SAM~3 labels find as many objects on ISOD and
+often more on GTE-Floor.} Despite the differences between automatic and
+reference masks, object recall changes little on ISOD, although pixel IoU
+falls slightly. On GTE-Floor,
+most models with an RGB input recover more objects; the largest gain is
+for ESANet RGB, from 0.628 to 0.781. Pixel IoU also rises for models with
+RGB input inside the scored object area. Depth-only ESANet does not
+benefit from the automatic labels.
+
+\textbf{The cost is usually more false regions.} Higher object recall
+usually comes with more detections outside the annotated objects.
+Component F1 reflects this tradeoff: it improves for YOLOv8n-seg but stays
+almost unchanged for ESANet RGB-D. These scores cover only the object area:
+on full images, ESANet RGB-D pixel IoU instead falls from 0.554 to 0.498.
+Object recall is unchanged by the evaluation area, but the mask-quality
+gain does not extend to whole images.
+
+\textbf{Pixel IoU alone can hide missed obstacles.}
+Figure~\ref{fig:findings}b plots it against object recall. SAM~3 used
+directly has the highest component F1 on both datasets and the highest
+object recall on GTE-Floor. SAM~3-trained YOLOv8n-seg has higher pixel
+IoU there, yet finds substantially fewer objects. For a robot, a missed obstacle
+matters more than a precise outline.
+
+\subsection{Masks, boxes and cost}
+
+Boxes find about as many objects as masks but include more surrounding
+floor. Their lower pixel IoU partly reflects the rectangular output,
+rather than missed obstacles. Among the trained models, YOLOv8n-seg
+balances object recovery and false regions best, with the highest
+component F1 on both datasets.
+
+SAM~3 is accurate but slow. Measured end to end on one CPU with eight
+threads, it needs 13.3~s per image with three prompts, against 34~ms for
+YOLOv8n boxes. Training a small model on SAM~3 labels moves this cost
+offline, at some loss of component F1 and object recall on GTE-Floor
+compared with SAM~3 itself.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+
+\textbf{Does depth help detect low-lying obstacles?} On average, adding depth to RGB did not help these models
+find more low-lying obstacles. The exception we observed is raised objects that look
+like their background: depth alone found the crumpled white tissue on the
+white poster in every observation, while RGB never did. Depth alone,
+however, misses flat objects and finds far fewer objects than RGB, and
+the fused model kept only part of its advantage. Average object recall did not change
+when the RGB-D model received the wrong depth, yet in this one scene it
+lost the tissue: the correct depth can matter for an individual object even
+when the average does not show it. Pixel IoU on GTE-Floor was higher with
+RGB-D, but by less than the variation between seeds, and the RGB-D model
+differs from RGB in more than its input.
+
+\textbf{Can automatic SAM~3 labels replace reference training labels?} For models with RGB input, automatic SAM~3 labels can
+replace the semi-automatic reference labels for finding objects in these
+tests. Without manually correcting every training mask, these models found about as many objects on ISOD and
+as many or more on GTE-Floor, usually with more false regions. The ESANet mask-IoU gains on GTE-Floor are restricted to the object area;
+for RGB and RGB-D, full-image IoU decreases. Depth-only models did not benefit.
+
+\textbf{Seed variability.} Training the same model with another seed can
+change GTE-Floor mask quality considerably more than on ISOD. Small differences between models should
+therefore be read with caution, and more seeds are needed to confirm
+them.
+
+\textbf{Strengths and limitations.} The study uses two test datasets from different cameras,
+three seeds per model, and checkpoints chosen on validation data only.
+Its limits are the single GTE-Floor room, seven object sets, and images
+instead of a driving robot. GTE-Floor scores ignore false alarms outside
+the object area. Most ISOD reference masks come from SAM~3 proposals only
+partly checked by hand, which may favor SAM~3 in the comparison. Their
+style also affects pixel IoU: ISOD's original annotations fill some cable
+loops, so precise masks can lower the score.
+
+\textbf{Future work.} We recorded with two camera heights but did not
+measure the height of the objects. Doing so would show how tall an object
+must be, relative to the depth noise, before depth helps. The detectors
+should also be tested with more seeds, in more rooms and on the moving
+robot.

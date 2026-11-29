@@ -78,3 +78,7 @@ The current source, PDF and plot hashes match the checked artifacts. All nine pa
 The remaining coordination is to review this corrected copy together and agree who submits it. The final article has not been submitted. The only unresolved feedback interpretation is the meaning of “overlay,” noted above.
 
 For the exact edits, see the [source diff](../reviews/20261129/overleaf_changes.diff). For detailed calculations and provenance, see the [technical answers](../reviews/20261129/TECHNICAL_ANSWERS.md), [verification results](../reviews/20261129/verification.json), and [edit/build manifest](../reviews/20261129/overleaf_edit_manifest.json).
+
+## Update, 29 November
+
+A few supporting numbers are back in the Results, one or two per paragraph, as the rubric asks: depth-only versus RGB recall (0.388 and 0.383 against 0.854 and 0.628), RGB-D versus RGB recall on GTE-Floor (0.643 against 0.628), GTE-Floor IoU 0.573 against 0.521 with seed standard deviations 0.090 and 0.084, SAM 3's GTE-Floor recall of 0.945, and the box detector's recall of 0.675 against an IoU of 0.237. The long lists and the confidence-interval callouts stay out of the main text.

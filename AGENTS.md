@@ -9,4 +9,4 @@ Maintain `HANDOFF_CURRENT.md` as the current snapshot; use the existing revision
 ## Principles
 
 - 2026-11-29: Make verified corrections in the partner's shared article in place; preserve its sound structure and wording.
-- 2026-11-29: Results should explain findings rather than list table cells. Keep only values needed to support a point; detailed confidence intervals belong in the appendix, without statistical callouts in the main results.
+- 2026-11-29: Results should explain findings rather than list table cells: one or two supporting values per paragraph (rubric), no long score lists; detailed confidence intervals belong in the appendix, without statistical callouts in the main results.

@@ -1,0 +1,22 @@
+\begin{table}[H]
+\caption{CPU and GPU latency (ms).}\label{tab:inference-cost}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{minipage}[t]{.47\textwidth}\centering
+\begin{tabular}{lr}\toprule
+\multicolumn{2}{c}{Xeon Gold 6230, 8 threads}\\
+Pipeline & End-to-end\\\midrule
+YOLOv8n boxes & \textbf{33.86}\\
+SAM 3, three prompts & 13263.34\\
+\bottomrule\end{tabular}\end{minipage}\hfill
+\begin{minipage}[t]{.47\textwidth}\centering
+\begin{tabular}{lr}\toprule
+\multicolumn{2}{c}{GeForce RTX 3090}\\
+Model & Forward only\\\midrule
+ESANet RGB & 8.71\\
+ESANet D & 8.69\\
+ESANet RGB-D & 13.94\\
+U-Net & \textbf{3.97}\\
+YOLOv8n-seg & 5.62\\
+\bottomrule\end{tabular}\end{minipage}
+\end{table}

@@ -1,0 +1,428 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{stfloats}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Evaluation of RGB, Depth, and RGB-D Methods for
+Low-Lying Obstacle Detection in Indoor Robot
+Navigation},pdfauthor={Jakub Dusza; Juan Gómez-Elvira Carrocera}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\graphicspath{{figures/}}
+\begin{document}
+\title{Evaluation of RGB, Depth, and RGB-D Methods for Low-Lying
+Obstacle Detection in Indoor Robot Navigation}
+\author{\IEEEauthorblockN{Jakub Dusza}\and \IEEEauthorblockN{Juan
+Gómez-Elvira Carrocera}}
+\maketitle
+\raggedbottom
+
+\begin{abstract}
+Indoor robots must avoid small, low-lying obstacles such as cables, screws
+and cloths, which cover few image pixels and barely rise above the floor.
+We study whether depth helps to find them, and whether automatic SAM~3
+labels can replace semi-automatic reference labels for training. Six models
+were trained with three seeds and both label sources on the public ISOD
+dataset, and tested on held-out ISOD locations and on GTE-Floor, 64
+recordings made with our robot's camera. On average, adding depth to RGB
+hardly changed the share of objects found (0.64 against 0.63 on
+GTE-Floor). Depth helped in specific cases, such as a crumpled white tissue
+on a white poster that RGB never detected, while depth alone missed flat
+objects. With SAM~3 labels, models with RGB input found about as many
+objects on ISOD as with reference labels, and as many or more on GTE-Floor,
+usually with more false detections. On GTE-Floor, SAM-trained RGB and RGB-D ESANet improve mask IoU around
+the objects but have lower IoU on full images. Mask quality
+also varied between training seeds, so small differences need caution.
+\end{abstract}
+
+\section{Introduction}\label{i.-introduction}
+
+Safe navigation in indoor environments requires mobile robots to detect
+not only large obstacles such as walls and furniture, but also small and
+low-lying objects such as cables, latex gloves, screws, and other
+floor-level hazards. These obstacles are particularly challenging
+because they occupy few pixels in images captured by the robot's camera
+and may also be difficult to distinguish from the floor using depth
+sensors. Previous work has therefore explored both appearance-based
+methods using RGB images and geometric methods using depth or RGB-D
+information. Hua et al.~\cite{hua2019small} showed that combining RGB
+and depth information can improve small-obstacle segmentation for
+robotic navigation, although the obstacles considered in their
+experiments were generally larger than thin or flat objects such as
+cables or screws.
+
+This paper asks two questions:
+\begin{itemize}
+\item \textbf{RQ1:} Does adding depth to RGB help to find low-lying obstacles?
+\item \textbf{RQ2:} Can automatic SAM~3 labels~\cite{carion2026sam} replace semi-automatic reference labels for training?
+\end{itemize}
+
+To answer them, we train on the Indoor Small Objects Dataset (ISOD),
+introduced by Chen et al.~\cite{chen2023self}, which provides aligned
+RGB and depth data for floor scenes containing objects typically no
+higher than 3~cm. We test on held-out ISOD locations and on GTE-Floor, a
+dataset we recorded with another camera in another environment. ESANet
+\cite{seichter2021efficient} with RGB, depth and RGB-D inputs is compared
+with three RGB models: U-Net \cite{ronneberger2015u}, YOLOv8n-seg and the
+YOLOv8n box
+detector\footnote{\url{https://docs.ultralytics.com/tasks/}}.
+A depth-only floor-plane fit and SAM~3 used directly need no training on
+our data and complete the comparison.
+
+\section{State of the Art}\label{ii.-state-of-the-art}
+
+Hua et al.~\cite{hua2019small} proposed a two-stage RGB-D semantic
+segmentation system for small-obstacle avoidance. The first stage
+identifies the traversable road or floor region, while the second stage
+detects obstacles inside this region. Separate RGB and depth branches
+are used to extract and combine visual and geometric information. Their
+work demonstrates the usefulness of RGB-D sensing for obstacle
+perception, but their custom dataset contains obstacles measuring at
+least 5 cm in each dimension, larger than floor-level hazards such as
+cables.
+
+Chen et al.~\cite{chen2023self} proposed MOSTS, a lightweight one-shot
+texture segmentation model for indoor robot navigation. Their system
+first estimates the ground plane from depth, point-cloud, and IMU
+information using filtering, RANSAC, and PCA, and then applies RGB
+texture segmentation to identify traversable floor regions. The authors
+report that their geometric ground-plane method typically detects
+objects higher than approximately 5 cm, meaning that objects closer to
+the floor may be missed by depth sensing. MOSTS addresses this
+limitation by comparing a query image with a reference image of the
+desired floor texture. On ISOD, MOSTS with a MobileNetV3 backbone
+achieves 85.7\% mean intersection over union (mIoU) for drivable-area
+segmentation while remaining suitable for real-time operation. However,
+its dependence on a reference floor texture may reduce robustness when
+several valid floor appearances occur in the same environment. The
+authors use ISOD for validation; our project instead trains on part of
+this dataset and evaluates obstacle masks, so the scores measure
+different tasks.
+
+RedNet, proposed by Jiang et al.~\cite{jiang2018rednet}, and ESANet,
+introduced by Seichter et al.~\cite{seichter2021efficient}, provide
+RGB-D fusion approaches benchmarked in the MOSTS paper. RedNet extracts
+RGB and depth features in separate encoders and combines them at several
+stages. ESANet uses attention to weight and combine features from its
+RGB and depth encoders. Its published RGB-only, depth-only and RGB-D
+versions let us compare the three inputs within one model family.
+
+Semantic segmentation architectures provide another direct approach to
+the problem because they classify each image pixel rather than requiring
+individual obstacle instances. SegNet \cite{badrinarayanan2017segnet}
+uses an encoder-decoder architecture in which pooling indices from the
+encoder are reused during upsampling, providing an efficient approach to
+pixel-wise semantic segmentation. DeepLabV3+ \cite{chen2018encoder}
+combines atrous spatial pyramid pooling with an encoder-decoder
+architecture to capture multi-scale contextual information while
+improving object boundaries. Their upsampling and contextual features
+are relevant to recovering thin obstacle boundaries and distinguishing
+objects from the surrounding floor.
+
+For deployment on mobile robots, computational efficiency is also
+important. Fast-SCNN \cite{poudel2019fast} was specifically designed for
+fast semantic segmentation on embedded devices with limited memory. It
+combines spatial information at relatively high resolution with semantic
+features extracted at lower resolution. Such lightweight architectures,
+as well as efficient backbones such as MobileNetV2
+\cite{sandler2018mobilenetv2}, are potentially attractive for this
+project because segmentation performance must be balanced with inference
+speed and computational requirements on robotic hardware.
+
+Caporali et al.~\cite{caporali2023rt} presented RT-DLO, a real-time
+instance-segmentation method for deformable linear objects such as
+cables, wires, and ropes. The method exploits the linear structure of
+these objects to separate individual instances, including at
+intersections. Although it highlights the challenges involved in
+segmenting thin cable-like objects, RT-DLO is primarily designed for
+robotic manipulation and instance separation rather than traversability
+estimation, and it operates on RGB images without depth information.
+Hazards\&Robots \cite{mantegazza2023hazards} contains cables and screws,
+but does not provide the paired depth images and pixel-level masks
+needed for our comparison.
+
+Kirillov et al.~\cite{kirillov2023segment} introduced the Segment
+Anything Model (SAM), a promptable foundation model capable of producing
+segmentation masks from prompts such as points, bounding boxes, and
+masks. SAM can serve as an annotation tool or as a zero-shot
+segmentation baseline. However, fine structures and small disconnected
+components remain challenging cases, which is particularly relevant for
+thin floor obstacles. Its large image encoder makes inference
+computationally demanding for real-time robotic deployment.
+
+SAM 3, introduced by Carion et al.~\cite{carion2026sam}, accepts short
+text descriptions and returns masks for matching objects. Faria et
+al.~\cite{faria2026sam3} use the prompt ``Pig'' to generate bounding-box
+labels with SAM 3, then compare YOLOv8 models trained on these labels
+with the same models trained on human annotations. They report
+approximately 200-fold lower inference latency for YOLOv8m than for SAM
+3 in their setup. We apply this comparison between automatic and
+reference training labels to floor-obstacle masks and RGB, depth and
+RGB-D models. Their results concern pig detection, so they do not show
+whether SAM~3 masks are good enough for thin floor hazards.
+
+Together, these studies leave two gaps. First, depth gives useful
+geometric information but may fail when objects lie very close to the
+floor, while RGB may struggle with low contrast, fine structures or
+changing floor textures. A comparison of RGB, depth and RGB-D within one
+model family is needed to see what depth adds (RQ1). Second, automatic
+labels are not compared in these studies with reference labels for thin floor
+obstacles (RQ2). Because a robot has limited computing power, we also
+consider inference cost.
+
+\section{Methodology}\label{iii.-methodology}
+
+\subsection{Task and experimental
+design}\label{task-and-experimental-design}
+
+For RQ1, we compare ESANet~\cite{seichter2021efficient} with RGB, depth
+(D) and RGB-D inputs. ESANet has all three versions within one model
+family, but RGB-D has a second encoder (46.9M parameters versus 32.1M
+for RGB). The training settings match across inputs, although the RGB/D
+models were trained on GTE and RGB-D on Triton, with different hardware
+and software builds. This is therefore a comparison of ESANet
+configurations rather than an input-only ablation. ESANet predicts
+pixel masks. We also test three common RGB models with different
+outputs: U-Net (pixel mask), YOLOv8n-seg (one mask per object) and the
+YOLOv8n detector (one box per object).
+
+For RQ2, we train each model with three seeds on each label source,
+keeping its training settings fixed
+(Fig.~\ref{fig:pipeline}). We also score SAM~3's own masks directly.
+Section~\ref{evaluation} explains how all outputs are scored as obstacle
+regions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{figures/supervision_pipeline.pdf}
+\caption{Label comparison for RQ2: the same model is trained on the same images with each label source and tested on the same frames.}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{figure*}[!b]
+\centering
+\includegraphics[width=\textwidth]{figures/collection.png}
+\caption{RealSense D435 mounted at (a) 52 cm and (b) 25 cm. Example GTE-Floor images show (c) white/black chess pieces and (d) flat/crumpled cloths on a white poster, both at the 0.75 m floor mark. The white items on the poster are hard to see in RGB.}
+\label{fig:collection}
+\end{figure*}
+
+\subsection{Datasets and reference
+annotations}\label{datasets-and-reference-annotations}
+
+\subsubsection{ISOD}\label{isod}
+
+ISOD~\cite{chen2023self} was created to evaluate MOSTS for drivable-area
+segmentation. We chose it for its paired RGB-D images and low-lying
+floor objects. Its 2,000 images were captured at 20 recording locations
+with a RealSense D455. We assign 14 locations to training, three to
+validation and three to testing, giving 1,400/300/300 images. Each
+location stays in one partition, so training and test scenes do not
+overlap.
+
+ISOD's not-drivable mask covers walls and furniture as well as floor
+objects. To obtain obstacle masks, we run SAM~3 on the unmodified full
+RGB images, then restrict its proposals using the ISOD mask and
+floor-contact and connected-region rules to exclude walls and furniture. We then checked and
+corrected by hand 70 of the 1,400 training masks (85 for the box detector), all
+300 validation masks and 30 of the 300 test masks; the remaining masks
+keep the proposals. We call the result \emph{reference labels}. They are
+semi-automatic. Because they start from SAM~3 proposals, comparisons with
+SAM~3 and SAM~3 labels are not fully independent. On the 30 corrected test frames, the automatic part of
+this process reaches pixel IoU 0.929 against the corrected masks.
+
+\subsubsection{GTE-Floor}\label{gte-floor}
+
+We collected GTE-Floor in the GTE campus laboratory using a RealSense
+D435 on a TurtleBot. Its 64 static-scene recordings contain five images
+each (320 images) and are used only to test models trained on ISOD.
+Table~\ref{tab:collection} lists the collection conditions and
+Fig.~\ref{fig:collection} shows the camera mounts and two scenes. The two
+camera heights add variety to the recordings; measuring the effect of
+camera height is outside the scope of this study.
+
+The seven object sets (Fig.~\ref{fig:objects}) include thin, flat and
+taller objects, with pale and dark items to vary visibility. Reference
+masks were initialized with SAM~3 and corrected by hand. All objects share
+one obstacle class, but each has a type label, so recall can be reported
+per object set.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/object_sets.png}
+\caption{The seven GTE-Floor object sets: (a) cables, (b) tape rolls, (c) hex keys and square, (d) mixed small items, (e) screws and bolts, (f) chess pieces, (g) cloths and tissues. Sets (a), (c) and (e) are thin or small; (b) and (f) are taller; (g) has flat and crumpled forms.}
+\label{fig:objects}
+\end{figure}
+
+\begin{table}[H]
+\caption{GTE-Floor dataset composition}
+\label{tab:collection}
+\centering
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Background & Objects & Recordings \\
+\midrule
+Floor & Cables, tape rolls, hex keys, mixed items, screws, chess, cloths/tissues; \mbox{reference (no objects)} & 44 \\
+White poster & Cables, chess, cloths/tissues; \mbox{reference (no objects)} & 20 \\
+\bottomrule
+\end{tabularx}
+\par\smallskip
+\begin{minipage}{\columnwidth}
+\footnotesize
+Camera heights: 25 and 52 cm; floor distances: 0.75, 1.5 and 2.5 m. Reference scenes cover both heights and backgrounds.
+\end{minipage}
+\end{table}
+
+\subsection{Models and training}\label{models-and-training}
+
+Table~\ref{tab:models} lists the six methods and their training settings.
+ESANet uses the authors' ResNet-34 configuration, preprocessing and
+500-epoch schedule \cite{seichter2021efficient}; depth is normalized with
+ISOD training statistics, which are also applied to GTE-Floor. U-Net uses
+a MobileNetV2 encoder \cite{sandler2018mobilenetv2}; its validation loss
+levels off within 15 epochs. The YOLO models start from COCO weights and
+train for 60 epochs with the standard Ultralytics schedule. YOLOv8n-seg
+is trained on polygons from the binary masks and the box detector on one
+box per annotated object.
+
+The floor-plane fit is a depth-only geometric baseline that needs no
+training. The inverse depth of a plane is an affine function of the pixel
+coordinates, so the floor is fitted in each frame by least squares, without
+camera calibration, on every fourth valid pixel of the lower half of the
+image. The fit is repeated up to four times, each time discarding points
+whose error exceeds 2.5 times the median error. Valid depths lie between
+the 1st and 99th percentiles of the ISOD training depths
+(0.39--7.47~m). The \emph{depth residual} of a pixel is the depth of the
+fitted floor along the camera axis minus the measured depth. It is zero on the fitted floor,
+positive for a surface in front of it, such as an object lying on it, and
+negative for one behind it. It is not a direct measurement of physical
+object height, because it depends on the viewing angle and on errors of the
+fit. Every valid pixel with a residual of at least 2~mm is marked as
+obstacle, with no further cleaning. This threshold gave the highest obstacle
+IoU on the 300 ISOD validation frames among twelve values from 2 to 490~mm;
+it is the smallest value tested.
+
+\begin{table*}[!t]
+\caption{Methods and training settings.}
+\label{tab:models}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllrllll}
+\toprule
+Method & Output & Input & Epochs & Optimizer (learning rate) & Batch & Input size & Checkpoint chosen by\\
+\midrule
+ESANet & Pixel mask & RGB/D/RGB-D & 500 & SGD (0.01), OneCycle & 8 & 640$\times$448 & val.\ IoU\\
+U-Net & Pixel mask & RGB & 15 & AdamW ($3\times10^{-4}$), OneCycle & 8 & 640$\times$448 & val.\ IoU\\
+YOLOv8n-seg & Object masks & RGB & 60 & AdamW (0.002), linear decay & 16 & 640 px & val.\ IoU\\
+YOLOv8n & Boxes & RGB & 60 & SGD (0.01), linear decay & 16 & 640 px & val.\ AP\\
+Floor-plane fit & Pixel mask & D & -- & -- & -- & -- & --\\
+SAM 3 & Object masks & RGB & -- & -- & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.96\textwidth}\footnotesize
+Checkpoints are chosen on the 300 ISOD validation frames; IoU is obstacle IoU. SGD uses momentum 0.9 and weight decay $10^{-4}$ for ESANet, and momentum 0.937 and weight decay $5\times10^{-4}$ for YOLOv8n. ESANet uses median-frequency class weights; U-Net uses binary cross-entropy plus soft Dice loss. Validation AP is the Ultralytics fitness, 0.9 AP50:95 + 0.1 AP50, where AP50:95 averages precision over box-overlap thresholds 0.5--0.95.
+\end{minipage}
+\end{table*}
+
+\subsection{Automatic labeling}\label{automatic-labeling}
+
+SAM~3 receives each full RGB image with three text prompts: ``small
+object on the floor'', ``cable on the floor'' and ``things on the
+floor''. Masks with confidence of at least 0.6 are united into one
+obstacle mask. For the box detector, duplicate masks are merged and each
+remaining mask becomes a box. We chose the prompts by comparing specific
+item names with broad categories on 30 reviewed training frames, and
+then compared prompt sets on the 300 reviewed validation frames; the
+three broad prompts worked well and are simple. Apart from this choice,
+label generation uses no ISOD annotations or human corrections, and
+failed or empty labels stay in the training set.
+
+\subsection{Evaluation}\label{evaluation}
+
+We test frozen models on the 300 ISOD test frames and the 320 GTE-Floor
+frames. An ISOD object is a connected region of the reference mask, so
+touching objects can merge; a GTE-Floor object is an annotated item or
+group.
+
+GTE-Floor images also show recording props, such as the tape measure and
+the bin at the wall, which are not the obstacles of interest. We
+therefore score only the area where the objects were placed: one box
+enclosing all reference objects across a recording's five frames, expanded
+by 15 pixels and clipped to the image. The four empty recordings use one
+box enclosing the objects from recordings with the same camera height and
+background, with the same margin. The models still receive full images;
+only scoring is restricted. This also
+removes false alarms elsewhere on the floor, so GTE-Floor scores describe
+the object area and not the whole image. Differences between methods,
+including those between label sources, may not be the same on full frames.
+
+Four scores are used, because a method can do well on one and badly on
+another:
+\begin{itemize}
+\item \textbf{Pixel IoU} measures how well the predicted mask matches the
+reference.
+\item \textbf{Object recall} is the share of annotated objects at least
+half covered by predictions; several small predictions can together cover
+one object.
+\item \textbf{False regions per frame} counts predicted regions that lie
+mostly outside any object. It is needed because one large prediction can
+cover many objects and raise recall.
+\item \textbf{Component F1} combines found objects and false regions using
+the SegmentMeIfYouCan protocol~\cite{chan2021segmentmeifyoucan}, averaged
+over 11 thresholds (0.25--0.75).
+\end{itemize}
+Boxes are filled in before scoring. Results are means of three training
+seeds, and we report the standard deviation (SD) between seeds where it
+matters. For some GTE-Floor differences we also use 95\% confidence
+intervals from a paired bootstrap. We resample the 64 recordings with
+replacement 10,000 times, using the same draws for both models. In each
+draw, counts are summed over recordings separately for each seed; each
+seed's score is calculated and the three scores are averaged. The interval
+runs from the 2.5th to the 97.5th percentile of the paired differences.
+Seeds are not resampled, so these intervals describe recording-sampling
+uncertainty; variation between training seeds is reported separately.
+
+To illustrate what the depth camera sees, the qualitative example in
+Section~\ref{sec:results} shows the depth residual of
+Section~\ref{models-and-training} in millimeters, with colors that
+saturate at $\pm$50~mm.
+
+\subsection{Depth-input test}\label{depth-swap}
+
+An RGB-D model may have a depth input without using the depth of the
+objects. To test this for RQ1, we run the trained reference-label ESANet
+RGB-D on GTE-Floor with three depth inputs. The RGB images and model weights
+stay the same:
+\begin{itemize}
+\item \textbf{Own depth:} the depth recorded with the RGB image.
+\item \textbf{Other depth (depth swap):} recordings with the same camera
+height, background and distance are sorted by name, and each takes the
+depth of the next one at the same frame number; the last takes the first.
+The donor always shows a different object set, and the pairs are the same
+for all seeds. The 20 frames without objects keep their own depth.
+\item \textbf{No depth:} an all-zero depth image. Zero marks a missing
+reading and stays zero after normalization.
+\end{itemize}
+If the model depended on the correct object depth in general, average
+object recall should fall after the swap. Donor objects can lie where
+target objects are. Across the 300 nonempty frames, the mean per-frame
+fraction of target-object pixels overlapping donor-object masks is 22\%.
+
+\input{results_section.tex}
+
+%\IEEEtriggeratref{8}
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\onecolumn
+\appendices
+\input{appendix.tex}
+
+\end{document}

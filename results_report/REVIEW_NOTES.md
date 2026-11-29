@@ -34,3 +34,10 @@ Apply these rules to the main text, appendices, captions, tables and embedded fi
 - Present performance comparisons as signed changes with an explicit baseline and metric; leave absolute scores in the tables. Compute differences before rounding (three decimals for bounded scores, two for false regions/frame). Bootstrap and table scores must use the same estimator: average per-seed scores.
 
 - Write confidence intervals explicitly with “95% confidence interval: lower to upper,” next to the corresponding metric. Avoid unlabeled brackets. Distinguish real unannotated obstacles from erroneous foreground when interpreting false-region counts.
+
+## Final article review — 2026-11-29
+
+- The partner's shared Overleaf copy is the working final article; its local source mirror is `final_article/`. Keep the historical `results_report/` source unchanged.
+- Results prose should explain the findings, not enumerate scores already in tables. Use only one or two necessary values per finding. Remove interval-includes/excludes-zero callouts from the main results; retain explicitly labelled percentile intervals in the appendix.
+- Preserve the existing plots, tables and qualitative examples when correcting text. The final article has its own integrated layout; the old results-report page6 constraint does not apply.
+- Write the research questions out in the conclusion instead of using RQ1/RQ2 labels.

@@ -4,20 +4,21 @@ This is the current snapshot. Older dated handoffs and earlier versions of this 
 
 ## Objective and scope
 
-Jakub asked to pull changes, get oriented on Claude's work, retrieve Canvas feedback, and verify Juan's revised final article and six technical questions. This review does not authorize submission or messages to anyone. No article source, figure, prediction, label or training configuration was changed on 29 November.
+Jakub first requested orientation and technical review, then explicitly authorized applying the verified corrections in Juan's shared Overleaf article. That in-place update is complete. No submission or external messages are authorized or performed. Only article text changed; original figures, tables, predictions, labels and training configurations were preserved.
 
-The downloaded partner draft is a useful base. Preserve its question-led structure and sound wording; make targeted scientific corrections rather than another wholesale rewrite. Distinguish reference creation using ISOD annotations from the RGB-only automatic-label experiment. Use plain language and explain findings with a few supporting values. Raw grades, private feedback and partner drafts stay local.
+The partner's question-led structure and sound wording are preserved. Current article source/PDF: `final_article/`, 9 pages including two appendix pages. Keep future changes targeted. Distinguish reference creation using ISOD annotations from the RGB-only automatic-label experiment. Use plain language and explain findings with a few supporting values. Raw grades, private feedback and partner drafts stay local.
 
 ## Git and documents
 
 - Branch: **results-report-revision**. No incoming changes from `git pull --ff-only origin results-report-revision` on 29 November. The new remote `esanet-pilot` branch contains older pilot work; it was not merged.
 - Canonical local results-report source/PDF revision before this audit: **4f9b2ece**. Seventeen existing local Claude commits had not reached GitHub; they are now pushed. This explains why Juan's verification at `44b157b4` could not find the scoring-area code or current bootstrap estimator.
 - Nov29 review record: `reviews/20261129/TECHNICAL_ANSWERS.md`, `verify_state.py`, `verification.json`, and `evidence/rtx3090_model_profile.json`. Check `git log -1 -- reviews/20261129/TECHNICAL_ANSWERS.md` for the audit commit; do not confuse it with a new article revision.
-- Pre-existing tracked edits in **HANDOVER.md, code/modal.py and code/to_yolo.py** are unrelated and preserved. Many research files/caches are untracked; do not blanket-stage, reset or delete them. Root AGENTS.md/CLAUDE.md also pre-existed as untracked entry points.
+- Pre-existing tracked edits in **HANDOVER.md, code/modal.py and code/to_yolo.py** are unrelated and preserved. Many research files/caches are untracked; do not blanket-stage, reset or delete them. Root AGENTS.md now includes the user's article/repetition principles; CLAUDE.md remains an existing local entry point.
 - `results_report/REPORT.tex` is the approved hand-written TeX source. The current original results report has **13 pages**; its survey remains preserved. The old 18/16/21-page states and pre-ROI numbers are superseded.
 - Original Overleaf upload: https://www.overleaf.com/project/6b040625bb84acfb4778f000 (Nov23, minimal self-contained `results_report/overleaf_upload.zip`, includes the strengths sentence).
 - Submitted Nov22 report was **REPORT-3.pdf**, corresponding to the submitted version around `1b6fff17`. The old handoff's REPORT-2 filename was wrong; the graded attachment and matching hashes establish REPORT-3. Submission was performed previously, not during this review.
-- Partner's new final-article copy: https://www.overleaf.com/project/6b056e484eb87151d490b4a5. It currently shows **Restricted**. Downloaded draft 3 is 10 pages with eight red confirmation markers; the ZIP has no editable article TeX. The live source/build could not be compared with the PDF.
+- Current final-article copy: https://www.overleaf.com/project/6b056e484eb87151d490b4a5. Access works now. Downloaded its live source snapshot, verified all three edited files had not changed concurrently, applied corrections in place and compiled successfully. All eight confirmation markers are resolved. The updated final article is 9 pages; source/PDF mirror is `final_article/`. Git identifies its commit via `git log -1 -- final_article/REPORT.tex`.
+- Edit evidence: `reviews/20261129/overleaf_changes.diff` and `overleaf_edit_manifest.json`. The original partner review ZIP lacked TeX; the later live source download supplies it. All 22 unchanged original files/assets are byte-identical; only REPORT.tex, results_section.tex and appendix.tex differ.
 
 ## Completed experiments and canonical evidence
 
@@ -74,9 +75,20 @@ It reconstructs all 64 areas, reproduces all bootstrap contrasts, validates actu
 
 For a deliberately requested original-results refresh, the existing canonical pipeline is `code/refresh_results_evaluation.py`, then hand-written TeX edits, `zsh results_report/build.sh`, render/inspect, and `code/audit_results_report.py --visual-reviewed` only after actual visual review. Do not refresh outputs just to get oriented. The legacy make_report_revision_assets.py main/table routine has 30-image diagnostics; current tables come from make_final_report_assets.py/report_numbers.json.
 
+## Latest article edits and validation
+
+- Fixed the exact evaluation-area rule (all five frames, empty recordings, full-image inputs), per-seed bootstrap estimator, shared SAM checkpoint/no dimming and training configuration/capacity caveats.
+- Canonical depth-swap subset is reported in the appendix; main text states its interpretation. Full-image IoU reversal is explicit in abstract/results/conclusion. Annotation saving is described as avoiding correction of every training mask.
+- Following Jakub's review, removed significance-style interval callouts from the main results and cut repeated score lists. Decimal values in the Results section decreased from 43 to 10, leaving the specific depth-input collapse, useful label comparison, full-image reversal and CPU cost example. Detailed intervals are in a labelled appendix table.
+- Wrote the research questions out in the conclusion instead of RQ1/RQ2 labels, as requested.
+- Removed redundant model/run inventory from the Results opening. The references now fit on page 7; appendices occupy 8–9. No font/margin reduction or figure/table removal.
+- Confirmed live source matches the local edited text, Overleaf compile has 0 errors/0 warnings (one underfull bibliography info message), and the downloaded PDF contains no confirmation flags. Rendered all 9 pages and inspected layout, plots, tables and text; no overlap/clipping found.
+- Verified the depth/scatter and distance/size plot text and vector graphics reproduce exactly from current saved results. Depth bars are 0.642748/0.641221/0.077608 (own/swapped/no depth), rounded 0.64/0.64/0.08; the 0.590/0.602 values concern only the canonical zero-overlap subset. Evidence: reviews/20261129/plot_verification.json.
+- Scientific answers remain in TECHNICAL_ANSWERS.md; the current implementation is in final_article/. The original results_report/ source/PDF is unchanged.
+
 ## Next steps
 
-- Give Juan the technical answers/source links. No message has been sent; Jakub decides communication/submission ownership.
-- Obtain invitation/editable sources if asked to revise Juan's Overleaf copy; the downloaded ZIP lacks TeX. Resolve eight flags, correct bootstrap/subset/full-image wording and annotation-saving claim, and recheck abstract/conclusion.
-- Decide whether the optional overlap subset adds enough value; no new training needed. If retained, use canonical masks and label the framewise overlap denominator.
-- Compile and visually check the actual final source, confirm all flags removed and all floats cited, then submit only on explicit instruction. No Nov29 article edits or submission have occurred.
+- Review the corrected shared draft with Juan. No messages have been sent; Jakub decides communication and final submission ownership.
+- No new training, rescoring or network/VPN change is needed. Preserve the current numerical evidence and qualitative figures.
+- The instructor's “overlay” intent is still ambiguous; the verified overlap diagnostic is described, without claiming that this resolves a confirmed visual-overlay request.
+- The final article has not been submitted. Submission and the separate code-upload milestone require explicit user action/instruction.

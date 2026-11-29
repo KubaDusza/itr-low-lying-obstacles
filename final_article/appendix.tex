@@ -1,0 +1,93 @@
+\section{Additional Label and Timing Details}\label{app:configuration}
+
+\textbf{Reference labels.} The segmentation training set has 70 masks
+checked by hand and 1,330 automatically prepared masks; the box-detector
+set has 85 and 1,315. All 300 validation masks were checked. Of the 300
+test masks, 30 were checked by hand, ten per location. A check of 14
+previously unreviewed training frames gives pixel IoU 0.912; two frames
+contain major errors. This does not verify individual object IDs.
+
+\textbf{Training details.} YOLOv8n-seg uses polygons from binary masks,
+omitting contours below 20 pixels; mosaic is disabled for the last ten
+epochs and checkpoints are checked every five epochs. In the box
+detector, disconnected visible parts of one object share a box, and piles
+that could not be separated stay one group. Box inference uses confidence
+0.25 and NMS IoU 0.7.
+
+\textbf{SAM~3 labels.} The SAM~3 weights
+(\textnormal{bodhicitta/sam3}, revision
+\nolinkurl{cba430d22f6fdc3f06ad3841274ec7bb55885f2f}) are frozen and the
+mask threshold is 0.5. The same weights generated the ISOD reference
+proposals, without dimming the floor.
+Alternatives to the chosen prompts were checked on the 300 validation
+frames. The pooled mask IoU with the reference masks is 0.775 on the 30
+prompt-development frames, 0.604 on the validation frames and 0.730 on
+the test frames.
+
+\textbf{Inference speed.} Table~\ref{tab:inference-cost} compares SAM~3 and
+YOLO on the same CPU: float32, eight threads, three timed images after
+warm-up, including preprocessing and transfer back to CPU. SAM~3 shares
+image features across three prompts. The RTX~3090 rows time only the
+model forward pass: float32, batch one, 640$\times$448 inputs, 30 warm-ups
+and 100 passes, with inputs already on the GPU.
+
+\input{inference_cost_table.tex}
+
+\section{Evaluation and Per-Item Results}\label{app:evaluation}
+
+Object recall counts an object when predictions together cover at least
+half its pixels. Component F1 uses SegmentMeIfYouCan's adjusted overlap
+and precision~\cite{chan2021segmentmeifyoucan}: splits and merges are allowed, but
+background between objects lowers precision. We average its 11
+thresholds from 0.25 to 0.75; false regions have precision below 0.5.
+Boxes above confidence 0.25 are filled and united for this comparison.
+Box AP (average precision) is the standard detector score: boxes are
+ranked by confidence, each counts as correct if it overlaps an annotated
+box by at least a set IoU, and precision is averaged over all recall
+levels. AP50 uses IoU 0.5; AP50:95 averages thresholds 0.5 to 0.95 and
+so also rewards tight boxes. Its one-to-one matching penalizes different
+groupings (full GTE-Floor frames; reference/SAM AP50: 0.599/0.630;
+AP50:95: 0.407/0.445).
+
+ISOD objects are connected regions of the reference masks; GTE-Floor
+objects are the annotated items or groups, including disconnected visible
+parts. GTE-Floor has 262 object/recording pairs (1,310 object/frame
+observations) and is scored only inside each recording's object area
+(Section~\ref{evaluation}).
+Bootstrap intervals resample 64 recordings, keeping each recording's
+five frames together. Table~\ref{tab:full-scores} gives seed variation
+and Table~\ref{tab:per-item} gives per-item recall.
+
+\begin{table}[H]
+\centering\small
+\caption{Paired GTE-Floor differences.}
+\label{tab:contrasts}
+\begin{tabular}{llrr}
+\toprule
+Comparison & Metric & Difference & 95\% confidence interval\\
+\midrule
+Reference-trained RGB-D minus RGB & Pixel IoU & $+0.053$ & $+0.012$ to $+0.089$\\
+Reference-trained RGB-D minus RGB & Object recall & $+0.014$ & $-0.019$ to $+0.050$\\
+SAM minus reference, ESANet RGB & Object recall & $+0.153$ & $+0.094$ to $+0.217$\\
+SAM minus reference, ESANet RGB-D & Object recall & $+0.110$ & $+0.057$ to $+0.165$\\
+SAM minus reference, YOLOv8n-seg & Object recall & $+0.062$ & $+0.026$ to $+0.101$\\
+SAM minus reference, YOLOv8n boxes & Object recall & $+0.045$ & $+0.009$ to $+0.084$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:contrasts} gives the paired differences and their percentile
+intervals. In the depth-input test, RGB-D object recall changes by
+$-0.002$ with another recording's depth and by $-0.565$ without depth.
+For the 395 object/frame observations with no overlap with donor-object
+masks, recall is 0.590 with own depth and 0.602 with swapped depth.
+
+\input{full_scores_table.tex}
+\label{app:fullscores}
+
+\textbf{Object size.} Image area is
+foreground pixels (GTE-Floor: 640$\times$362; ISOD: 640$\times$422). The distance marks give the floor distance, not each object's range;
+unreliable depth on thin objects and missing ISOD calibration prevent
+physical size estimates.
+
+\input{per_item_table.tex}

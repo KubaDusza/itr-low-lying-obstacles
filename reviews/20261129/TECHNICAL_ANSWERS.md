@@ -2,6 +2,8 @@
 
 Verified 29 November 2026 against saved predictions, labels, run metadata and source revision `4f9b2ece`. These are review notes, not changes to either article. The question numbers in parentheses match the red marks in Juan's draft 3.
 
+**Implementation update:** the verified corrections have since been applied in the shared Overleaf copy. See `final_article/README.md` in the repository and `overleaf_changes.diff`. The initial review and its evidence below are preserved.
+
 The downloaded draft is a useful basis for the final article: it states two research questions, explains the experiments before discussing them, and keeps the main argument independent of the appendices. Keep that structure. The corrections below do not require new training.
 
 ## 1. Evaluation area (Q4)
